@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rádio Habblive — Avatar</title>
+  <link rel="icon" href="./favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --bg:#0F1F35; --primary:#7C3AED; --primary2:#A855F7; }
+    body { background: var(--bg); font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial; }
+
+    .vignette::after{ content:''; position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,.35) 100%); }
+    .float{ animation:float 4s ease-in-out infinite; }
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+
+    .nav-item{ transition:transform .18s, box-shadow .18s, background-color .18s; }
+    .nav-item:hover{ transform:translateY(-2px) scale(1.03); box-shadow:0 10px 25px rgba(0,0,0,.12); background:#fff;}
+
+    /* Dropdown persistente (hover) para 'Rádio Habblive' */
+    .nav-shell{ overflow:visible; }
+    #rh-wrapper{ position:relative; }
+    #rh-wrapper::after{ content:''; position:absolute; left:0; right:0; top:100%; height:12px; }
+    #rh-wrapper .dropdown{ position:absolute; left:50%; top:100%; transform:translate(-50%, 8px); width:260px; z-index:60;
+      background:#fff; border-radius:16px; box-shadow:0 12px 30px rgba(0,0,0,.12); border:1px solid rgba(0,0,0,.06); padding:12px;
+      pointer-events:none; opacity:0; transition:opacity .15s ease, transform .15s ease; }
+    #rh-wrapper:hover .dropdown, #rh-wrapper .dropdown:hover{ pointer-events:auto; opacity:1; transform:translate(-50%, 0); }
+    #rh-wrapper .subtab-btn{ display:inline-flex; align-items:center; justify-content:center; width:100%; padding:.6rem 1rem; border-radius:9999px;
+      border:1px solid rgba(0,0,0,.06); background:#fff; color:#111827; font-weight:600; transition: transform .15s, box-shadow .15s, background-color .15s; }
+    #rh-wrapper .subtab-btn:hover{ transform:translateY(-2px) scale(1.03); box-shadow:0 12px 28px rgba(0,0,0,.12); background:#f9fafb; }
+
+    .image-render-pixel{ image-rendering:pixelated; image-rendering:crisp-edges; }
+    .btn{ border-radius:9999px; padding:.65rem 1rem; font-weight:700; }
+    .btn-primary{ background:linear-gradient(135deg, var(--primary) 0%, var(--primary2) 100%); color:#fff; box-shadow:0 12px 28px rgba(124,58,237,.35); }
+    .btn-ghost{ background:#fff; color:#111827; border:1px solid rgba(0,0,0,.08); }
+    .btn:hover{ transform:translateY(-1px); box-shadow:0 16px 40px rgba(0,0,0,.12); }
+    .btn:active{ transform:translateY(0); }
+    .label{font-weight:700; font-size:.9rem;}
+    .input, .select{ border-radius:12px; border:1px solid rgba(0,0,0,.08); padding:.6rem .75rem; background:#fff; }
+    .switch{ position:relative; display:inline-block; width:54px; height:30px; }
+    .switch input{ opacity:0; width:0; height:0; }
+    .slider{ position:absolute; cursor:pointer; inset:0; background:#e5e7eb; border-radius:9999px; transition:.2s; }
+    .slider:before{ position:absolute; content:''; height:22px; width:22px; left:4px; top:4px; background:#fff; transition:.2s; border-radius:9999px; box-shadow:0 1px 3px rgba(0,0,0,.2); }
+    input:checked + .slider{ background:#8b5cf6; }
+    input:checked + .slider:before{ transform:translateX(24px); }
+  </style>
+<style>html,body{background:var(--bg)!important;}</style>
+
+<style id="neutralize-page-bg">
+  main, #page, .page, .wrapper, .container, .min-h-screen, .app-shell { background: transparent !important; }
+</style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="relative w-full h-[300px] sm:h-[360px] overflow-hidden vignette">
+    <img src="./banner.png" alt="Banner Rádio Habblive" class="absolute inset-0 h-full w-full object-cover object-center">
+    <!-- Top bar -->
+    <div class="absolute top-5 left-0 right-0 z-20 px-5 sm:px-8">
+      <div class="flex items-center justify-between">
+        <!-- Ouvintes -->
+        <div class="rounded-full bg-white/10 backdrop-blur border border-white/15 text-white shadow px-3 py-2 flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
+            <path d="M12 3a9 9 0 0 0-9 9v3a3 3 0 0 0 3 3h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H5a7 7 0 0 1 14 0h-2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a3 3 0 0 0 3-3v-3a9 9 0 0 0-9-9z"/>
+          </svg>
+          <span id="listenersBadge" class="font-semibold">0</span>
+        </div>
+        <!-- Login -->
+        <div class="flex items-center gap-3">
+          <button class="rounded-full bg-white text-[#0b1630] hover:bg-white/90 font-semibold px-5 py-2 shadow-lg transition">Login</button>
+        </div>
+      </div>
+    </div>
+    <!-- Logo -->
+    <div class="relative z-10 h-full w-full flex items-center justify-center">
+      <img src="./logo.png" alt="Rádio Habblive" class="float w-[220px] sm:w-[300px] drop-shadow-[0_0_28px_rgba(255,0,255,0.6)]">
+    </div>
+  </header>
+
+  <!-- NAV -->
+  <nav class="relative z-30 -mt-8 sm:-mt-10 flex justify-center">
+    <div class="nav-shell flex rounded-2xl overflow-visible bg-white shadow-lg border border-black/5">
+      <a class="nav-item px-10 py-4 text-[17px] font-semibold text-gray-900 border-r border-gray-200" href="index.html">Início</a>
+
+      <!-- Rádio Habblive dropdown -->
+      <div id="rh-wrapper" class="border-r border-gray-200">
+        <a href="javascript:void(0)" class="nav-item px-10 py-4 block text-[17px] font-semibold text-gray-900 select-none flex items-center gap-2">
+          Rádio Habblive
+          <svg class="w-4 h-4 text-gray-500 transition" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+        </a>
+        <div class="dropdown">
+          <div class="grid gap-2">
+            <a href="historia.html" class="subtab-btn">História</a>
+            <a href="equipe.html" class="subtab-btn">Equipe</a>
+            <a href="programacoes.html" class="subtab-btn">Programações Fixas</a>
+          </div>
+        </div>
+      </div>
+
+      <a class="nav-item px-10 py-4 text-[17px] font-semibold text-gray-900 border-r border-gray-200" href="noticias.html">Notícias</a>
+      <a class="nav-item px-10 py-4 text-[17px] font-semibold text-gray-900 border-r border-gray-200" href="valoristas.html">Valoristas</a>
+      <a class="nav-item px-10 py-4 text-[17px] font-semibold text-gray-900 border-r border-gray-200" href="avatar.html">Avatar</a>
+      <a class="nav-item px-10 py-4 text-[17px] font-semibold text-gray-900" href="parceiros.html">Parceiros</a>
+    </div>
+  </nav>
+
+  <!-- CONTEÚDO AVATAR -->
+  <main class="max-w-6xl mx-auto px-5 mt-10 mb-16 grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-8">
+    <!-- Painel de controles -->
+    <section class="bg-white rounded-2xl shadow-xl border border-black/5 p-6 sm:p-8">
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-4">Gerador de Avatar</h1>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="label">Nickname</label>
+          <input id="nick" class="input w-full" placeholder="Digite seu nick" value="VisualDJ"/>
+        </div>
+        <div>
+          <label class="label">Mostrar apenas a cabeça</label>
+          <label class="switch align-middle ml-2">
+            <input id="headOnly" type="checkbox">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div>
+          <label class="label">Tamanho</label>
+          <select id="size" class="select w-full"><option value="s">Pequeno (s)</option><option value="m">Médio (m)</option><option value="l" selected>Grande (l)</option></select>
+        </div>
+        <div>
+          <label class="label">Gestual</label>
+          <select id="gesture" class="select w-full">
+            <option value="sml" selected>sml (sorriso)</option>
+            <option value="spk">spk (falando)</option>
+            <option value="agr">agr (bravo)</option>
+            <option value="srp">srp (surpreso)</option>
+            <option value="eyb">eyb (piscar)</option>
+          </select>
+        </div>
+        <div>
+          <label class="label">Direção do corpo</label>
+          <div class="flex items-center gap-2">
+            <button type="button" id="dirMinus" class="btn btn-ghost px-3">←</button>
+            <input id="direction" class="input w-20 text-center" value="3" readonly>
+            <button type="button" id="dirPlus" class="btn btn-ghost px-3">→</button>
+          </div>
+        </div>
+        <div>
+          <label class="label">Direção da cabeça</label>
+          <div class="flex items-center gap-2">
+            <button type="button" id="headMinus" class="btn btn-ghost px-3">←</button>
+            <input id="headDirection" class="input w-20 text-center" value="2" readonly>
+            <button type="button" id="headPlus" class="btn btn-ghost px-3">→</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <button id="btnPreview" class="btn btn-primary">Gerar avatar</button>
+        <a id="btnDownload" class="btn btn-ghost" href="#" download="habblive_avatar.png">Baixar PNG</a>
+        <button id="btnCopyUrl" class="btn btn-ghost">Copiar URL</button>
+        <span id="copyStatus" class="text-sm text-gray-600"></span>
+      </div>
+
+      <p class="mt-3 text-sm text-gray-600">Dica: você pode editar o gesto manualmente (ex.: <code>sml</code>, <code>spk</code>, <code>agr</code>, etc.).</p>
+    </section>
+
+    <!-- Preview -->
+    <aside class="bg-white rounded-2xl shadow-xl border border-black/5 p-6 sm:p-8 flex flex-col items-center justify-center gap-3 min-h-[320px]">
+      <img id="avatarPreview" alt="Preview do Avatar" class="image-render-pixel max-h-[420px] max-w-full" style="background:transparent">
+      
+    </aside>
+  </main>
+
+  <script>
+    // Ouvintes
+    const API_URL = 'https://jdhfgjdth.onrender.com/';
+    const listenersEl = document.getElementById('listenersBadge');
+    async function refreshLive(){
+      try{
+        const res = await fetch(API_URL, { cache: 'no-store' });
+        const data = await res.json();
+        const listeners = Number(data.currentListeners ?? 0);
+        if(!isNaN(listeners) && listenersEl) listenersEl.textContent = String(listeners);
+      }catch(e){ console.warn('Erro ao buscar ouvintes:', e); }
+    }
+    refreshLive(); setInterval(refreshLive, 30000);
+
+    // Avatar builder
+    const el = (id)=>document.getElementById(id);
+    const nick = el('nick');
+    const headOnly = el('headOnly');
+    const size = el('size');
+    const gesture = el('gesture');
+    const direction = el('direction');
+    const headDirection = el('headDirection');
+    const avatarPreview = el('avatarPreview');
+    const btnPreview = el('btnPreview');
+    const btnDownload = el('btnDownload');
+    const btnCopyUrl = el('btnCopyUrl');
+    const copyStatus = el('copyStatus');
+
+    function buildUrl(){
+      const base = 'https://habblive.in/imager_radio.php';
+      const params = new URLSearchParams();
+      const user = (nick.value || '').trim() || 'VisualDJ';
+      params.set('user', user);
+      params.set('size', size.value);
+      params.set('head_direction', headDirection.value);
+      params.set('direction', direction.value);
+      params.set('gesture', gesture.value);
+      if(headOnly.checked){
+        params.set('headonly', '1');
+      }else{
+        params.set('action', 'stay');
+      }
+      return `${base}?${params.toString()}`;
+    }
+
+    function refreshPreview(){
+      const url = buildUrl();
+      avatarPreview.onerror = null;
+      avatarPreview.src = url;
+      btnDownload.href = url;
+      const urlEl = document.getElementById('avatarUrl');
+      if(urlEl){ urlEl.textContent = url; urlEl.href = url; }
+
+      // Fallbacks automáticos se der erro
+      avatarPreview.onerror = ()=>{
+        try{
+          const u = new URL(url);
+          const p = u.searchParams;
+          if(p.get('headonly') === '1'){
+            // Tenta remover direction (alguns sprites de cabeça falham com direction)
+            p.delete('direction');
+            const alt1 = u.origin + u.pathname + '?' + p.toString();
+            avatarPreview.onerror = ()=>{
+              // Último fallback: troca para corpo inteiro action=stay
+              p.delete('headonly'); p.set('action','stay'); if(!p.get('direction')) p.set('direction','2');
+              const alt2 = u.origin + u.pathname + '?' + p.toString();
+              avatarPreview.onerror = null;
+              avatarPreview.src = alt2;
+              if(urlEl){ urlEl.textContent = alt2; urlEl.href = alt2; }
+            };
+            avatarPreview.src = alt1;
+            if(urlEl){ urlEl.textContent = alt1; urlEl.href = alt1; }
+          }
+        }catch(e){}
+      };
+    }
+
+    btnPreview.addEventListener('click', refreshPreview);
+    [nick, size, gesture, direction, headDirection, headOnly].forEach(i=>{
+      i.addEventListener('change', refreshPreview);
+      i.addEventListener('input', ()=>{ if(i===nick) {/*digitação*/} });
+    });
+
+    btnCopyUrl.addEventListener('click', async ()=>{
+      try{
+        const url = buildUrl();
+        await navigator.clipboard.writeText(url);
+        copyStatus.textContent = 'URL copiada!';
+        setTimeout(()=> copyStatus.textContent='', 1500);
+      }catch(e){
+        copyStatus.textContent = 'Falha ao copiar.';
+        setTimeout(()=> copyStatus.textContent='', 1500);
+      }
+    });
+
+    // steppers
+    const wrap = (v)=>{ v = Number(v); if(v<1) return 8; if(v>8) return 1; return v; };
+    document.getElementById('dirMinus').onclick = ()=>{ direction.value = wrap(direction.value-1); refreshPreview(); };
+    document.getElementById('dirPlus').onclick  = ()=>{ direction.value = wrap(direction.value*1+1); refreshPreview(); };
+    document.getElementById('headMinus').onclick= ()=>{ headDirection.value = wrap(headDirection.value-1); refreshPreview(); };
+    document.getElementById('headPlus').onclick = ()=>{ headDirection.value = wrap(headDirection.value*1+1); refreshPreview(); };
+    // inicial
+    refreshPreview();
+  </script>
+
+<script>
+// Override seguro para setas de direção (corpo/cabeça) — direita avança, esquerda volta
+(function(){
+  const $ = (id)=>document.getElementById(id);
+  const direction = $('direction');
+  const headDirection = $('headDirection');
+  const dirMinus = $('dirMinus'); // ←
+  const dirPlus  = $('dirPlus');  // →
+  const headMinus= $('headMinus');// ←
+  const headPlus = $('headPlus'); // →
+
+  const wrap = (v)=>{ v = Number(v)||1; if(v<1) return 8; if(v>8) return 1; return v; };
+
+  function refresh() {
+    // Tenta chamar a função de preview usada na página
+    if (typeof refreshPreview === 'function') { refreshPreview(); return; }
+    if (typeof refresh === 'function') { try { refresh(); return; } catch(e){} }
+    // fallback: tenta disparar click no botão gerar se existir
+    const gen = document.getElementById('generateBtn') || document.getElementById('genBtn') || document.querySelector('[data-gen]');
+    if (gen) gen.click();
+  }
+
+  if (dirMinus) dirMinus.onclick = ()=>{ if(direction){ direction.value = wrap(Number(direction.value)-1); refresh(); } };
+  if (dirPlus)  dirPlus.onclick  = ()=>{ if(direction){ direction.value = wrap(Number(direction.value)+1); refresh(); } };
+  if (headMinus) headMinus.onclick= ()=>{ if(headDirection){ headDirection.value = wrap(Number(headDirection.value)-1); refresh(); } };
+  if (headPlus)  headPlus.onclick = ()=>{ if(headDirection){ headDirection.value = wrap(Number(headDirection.value)+1); refresh(); } };
+})();
+</script>
+
+
+<script>
+// Override final: direita (→) DECREMENTA, esquerda (←) INCREMENTA — para bater com rotação visual do sprite
+(function(){
+  const $ = (id)=>document.getElementById(id);
+  const direction = $('direction');
+  const headDirection = $('headDirection');
+  const dirMinus = $('dirMinus');  // ←
+  const dirPlus  = $('dirPlus');   // →
+  const headMinus= $('headMinus'); // ←
+  const headPlus = $('headPlus');  // →
+
+  const cycle = (v)=>{ v = parseInt(v||'1',10); return ((v-1+8)%8)+1; };
+  const inc = (v)=> cycle((parseInt(v||'1',10))+1);
+  const dec = (v)=> cycle((parseInt(v||'1',10))-1);
+
+  function doRefresh(){
+    if (typeof refreshPreview === 'function') { refreshPreview(); return; }
+    if (typeof refresh === 'function') { try{ refresh(); return; }catch(e){} }
+    const gen = document.getElementById('generateBtn') || document.getElementById('genBtn') || document.querySelector('[data-gen]');
+    if (gen) gen.click();
+  }
+
+  if (dirMinus) dirMinus.onclick = ()=>{ if(direction){ direction.value = inc(direction.value); doRefresh(); } };
+  if (dirPlus)  dirPlus.onclick  = ()=>{ if(direction){ direction.value = dec(direction.value); doRefresh(); } };
+  if (headMinus) headMinus.onclick= ()=>{ if(headDirection){ headDirection.value = inc(headDirection.value); doRefresh(); } };
+  if (headPlus)  headPlus.onclick = ()=>{ if(headDirection){ headDirection.value = dec(headDirection.value); doRefresh(); } };
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rádio Habblive — Site</title>
+  <link rel="icon" href="./favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script> tailwind.config = { darkMode: 'class' } </script>
+  <style>
+    :root { --bg:#0F1F35; --primary:#7C3AED; --primary2:#A855F7; }
+    body { background:#EFF2F5; font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial; }
+    @media (prefers-color-scheme: dark){ body{ background:var(--bg);} }
+    .vignette::after{ content:''; position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,.35) 100%); }
+    .float{ animation:float 4s ease-in-out infinite; } @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+    .nav-item{ transition:transform .18s, box-shadow .18s, background-color .18s; }
+    .nav-item:hover{ transform:translateY(-2px) scale(1.03); box-shadow:0 10px 25px rgba(0,0,0,.12); background:#fff;}
+    .card{ background:#fff; border-radius:16px; box-shadow:0 12px 30px rgba(0,0,0,.12); border:1px solid rgba(0,0,0,.06); }
+    .image-render-pixel{ image-rendering:pixelated; image-rendering:crisp-edges;}
+    .btn-pop{ transition: transform .15s, box-shadow .15s, filter .15s; }
+    .btn-pop:hover{ transform:translateY(-2px) scale(1.04); box-shadow:0 16px 40px rgba(124,58,237,.35); filter:saturate(1.1); }
+    .btn-pop:active{ transform:translateY(0) scale(0.98); }
+  
+/* ===== RH dropdown (hover persistente) ===== */
+#rh-wrapper { position: relative; }
+#rh-wrapper::after {
+  content: '';
+  position: absolute; left: 0; right: 0; top: 100%;
+  height: 12px;
+}
+#rh-wrapper .dropdown {
+  position: absolute; top: 100%; left: 50%;
+  transform: translate(-50%, 8px);
+  width: 260px; z-index: 60;
+  background: #fff; border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.12);
+  border: 1px solid rgba(0,0,0,.06);
+  padding: 12px;
+  pointer-events: none; opacity: 0;
+  transition: opacity .15s ease, transform .15s ease;
+}
+#rh-wrapper:hover .dropdown,
+#rh-wrapper .dropdown:hover {
+  pointer-events: auto; opacity: 1; transform: translate(-50%, 0);
+}
+#rh-wrapper .subtab-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 100%;
+  padding: .6rem 1rem; border-radius: 9999px;
+  border: 1px solid rgba(0,0,0,.06); background: #fff; color: #111827; font-weight: 600;
+  transition: transform .15s, box-shadow .15s, background-color .15s;
+}
+#rh-wrapper .subtab-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 12px 28px rgba(0,0,0,.12); background: #f9fafb;
+}
+
+</style>
+</head>
+<body class="transition-colors duration-300">
+  <!-- HEADER -->
+  <header class="relative w-full h-[360px] sm:h-[420px] overflow-hidden vignette">
+    <img src="./banner.png" alt="Banner Rádio Habblive" class="absolute inset-0 h-full w-full object-cover object-center">
+    <!-- Top bar -->
+    <div class="absolute top-5 left-0 right-0 z-20 px-5 sm:px-8">
+      <div class="flex items-center justify-between">
+        <!-- Ouvintes -->
+        <div class="rounded-full bg-white/10 backdrop-blur border border-white/15 text-white shadow px-3 py-2 flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
+            <path d="M12 3a9 9 0 0 0-9 9v3a3 3 0 0 0 3 3h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H5a7 7 0 0 1 14 0h-2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a3 3 0 0 0 3-3v-3a9 9 0 0 0-9-9z"/>
+          </svg>
+          <span id="listenersBadge" class="font-semibold">0</span>
+        </div>
+        <!-- Login + Theme -->
+        <div class="flex items-center gap-3">
+          <button class="rounded-full bg-white text-[#0b1630] hover:bg-white/90 font-semibold px-5 py-2 shadow-lg transition dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700">Login</button>
+          
+        </div>
+      </div>
+    </div>
+    <!-- Logo -->
+    <div class="relative z-10 h-full w-full flex items-center justify-center">
+      <img src="./logo.png" alt="Rádio Habblive" class="float w-[260px] sm:w-[340px] drop-shadow-[0_0_28px_rgba(255,0,255,0.6)]">
+    </div>
+  </header>
+
+  <!-- NAV -->
+  <nav class="relative z-30 -mt-8 sm:-mt-10 flex justify-center">
+<!-- RH AUTH WIDGET INLINE IN NAV -->
+<div id="rhAuthWidget" style="display:none; margin-left:auto; gap:.6rem; align-items:center;">
+  <span class="rh-pill" style="display:inline-flex; align-items:center; gap:.45rem; background:#fff; color:#111827; padding:.38rem .75rem; border-radius:999px; font-weight:700; box-shadow:0 4px 14px rgba(0,0,0,.08)">
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor">
+      <path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-5 0-9 2.5-9 5.5A1.5 1.5 0 0 0 4.5 21h15A1.5 1.5 0 0 0 21 19.5C21 16.5 17 14 12 14Z"/>
+    </svg>
+    <span id="rhUserName"></span>
+  </span>
+  <button id="rhLogoutBtn" type="button" class="rh-quit" title="Sair" style="display:inline-flex; align-items:center; gap:.4rem; border:0; border-radius:.7rem; padding:.5rem .9rem; cursor:pointer; background:#ef4444; color:#fff; font-weight:800; letter-spacing:.2px; box-shadow:0 10px 24px rgba(239,68,68,.35)">
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor">
+      <path d="M10 17v2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5v2H5v10ZM14.59 7.41 13.17 8.83 15.34 11H8v2h7.34l-2.17 2.17 1.42 1.42L20 12Z"/>
+    </svg>
+    <span>Sair</span>
+  </button>
+</div>
+
+<!-- RH AUTH IN NAVBAR -->
+<div id="rhAuthWidget" style="display:none; margin-left:auto; gap:.5rem; align-items:center; font-family:inherit;">
+  <span id="rhUserChip" style="display:flex; gap:.4rem; align-items:center; padding:.35rem .6rem; border-radius:999px; background:#111827; color:#fff;">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor">
+      <path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-5 0-9 2.5-9 5.5A1.5 1.5 0 0 0 4.5 21h15A1.5 1.5 0 0 0 21 19.5C21 16.5 17 14 12 14Z"/>
+    </svg>
+    <span id="rhUserName"></span>
+  </span>
+  <button id="rhLogoutBtn" title="Deslogar" style="border:0; border-radius:.6rem; padding:.42rem .7rem; background:#ef4444; color:#fff; display:flex; gap:.35rem; align-items:center; cursor:pointer">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor">
+      <path d="M10 17v2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5v2H5v10ZM14.59 7.41 13.17 8.83 15.34 11H8v2h7.34l-2.17 2.17 1.42 1.42L20 12Z"/>
+    </svg>
+    <span>Sair</span>
+  </button>
+</div>
+<script>
+(function(){
+  const AUTH_KEY='rh_auth_user';
+  const getUser=()=>{try{return JSON.parse(localStorage.getItem(AUTH_KEY));}catch(e){return null}};
+  const setUser=u=>localStorage.setItem(AUTH_KEY, JSON.stringify(u));
+  const clearUser=()=>localStorage.removeItem(AUTH_KEY);
+  window.RHAuth = {
+    loginSuccess: function(user){
+      if(user && (user.username||user.name)){
+        setUser({id:user.id||null, username:user.username||user.name, role_id:user.role_id||null});
+        render();
+      }
+    },
+    logout: function(){ doLogout(); },
+    current: function(){ return getUser(); }
+  };
+  async function doLogout(){
+    try{ await fetch('/api/logout.php',{method:'POST', headers:{'Content-Type':'application/json'}}); }catch(e){}
+    clearUser(); render();
+  }
+  function render(){
+    const user=getUser();
+    const w=document.getElementById('rhAuthWidget');
+    const n=document.getElementById('rhUserName');
+    if(!w||!n) return;
+    if(user){
+      n.textContent=user.username||'Usuário';
+      w.style.display='flex';
+      const loginBtn=document.getElementById('openLoginModalBtn');
+      if(loginBtn){ loginBtn.style.display='none'; }
+    }else{
+      w.style.display='none';
+      const loginBtn=document.getElementById('openLoginModalBtn');
+      if(loginBtn){ loginBtn.style.display=''; }
+    }
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    const b=document.getElementById('rhLogoutBtn');
+    if(b) b.addEventListener('click', function(e){ e.preventDefault(); doLogout(); });
+    if(!getUser()){
+      fetch('/api/me.php').then(r=>r.json()).then(d=>{
+        if(d && d.logged && d.user){ window.RHAuth.loginSuccess(d.user); }
+        else render();
+      }).catch(()=>render());
+    }else{
+      render();
+    }
+  });
+})();
+</script>
+
+    <div class="flex rounded-2xl overflow-visible bg-white shadow-lg border border-black/5">
+      <a class="nav-item px-10 py-4 text-[17px] font-semibold text-gray-900 border-r border-gray-200" href="#">Início</a>
+      
+<div id="rh-wrapper" class="border-r border-gray-200">
+  <a href="javascript:void(0)" class="nav-item px-10 py-4 text-[17px] font-semibold text-gray-900 flex items-center gap-2">
+    Rádio Habblive
+    <svg class="w-4 h-4 opacity-70" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+  </a>
+  <div class="dropdown">
+    <div class="grid gap-2">
+      <a href="historia.html" class="subtab-btn">História</a>
+      <a href="equipe.html" class="subtab-btn">Equipe</a>
+      <a href="programacoes.html" class="subtab-btn">Programações Fixas</a>
+    </div>
+  </div>
+</div>
+
+      <a class="nav-item px-10 py-4 text-[17px] font-semibold text-gray-900 border-r border-gray-200" href="#">Notícias</a>
+      <a class="nav-item px-10 py-4 text-[17px] font-semibold text-gray-900 border-r border-gray-200" href="#">Valoristas</a>
+      <a class="nav-item px-10 py-4 text-[17px] font-semibold text-gray-900 border-r border-gray-200"  href="avatar.html">Avatar</a>
+
+      <a class="nav-item px-10 py-4 text-[17px] font-semibold text-gray-900" href="#">Parceiros</a>
+    </div>
+  </nav>
+
+  <!-- INFO TOP -->
+  <section class="relative z-20 max-w-6xl mx-auto mt-6 px-4">
+    <div class="card p-6 mb-6">
+      <div class="grid grid-cols-1 md:grid-cols-[220px_1fr] items-center gap-4">
+        <!-- Palco + Avatar (colado no texto) -->
+        <div class="flex justify-center md:justify-end">
+          <div class="relative w-[220px] h-[220px]">
+            <img src="./palco.png" alt="Palco" class="absolute bottom-0 left-0 w-full select-none pointer-events-none image-render-pixel">
+            <img id="djAvatar" alt="Avatar" class="absolute bottom-[78px] left-[36px] w-[104px] h-[180px] image-render-pixel">
+          </div>
+        </div>
+        <!-- Centro: textos e controles -->
+        <div class="min-w-0 flex flex-col items-center text-center">
+          <p class="text-xl md:text-2xl font-semibold"><span class="font-bold">Locutor:</span> <span id="locutorNick" class="italic">DJ Live</span></p>
+          <p class="text-xl md:text-2xl mt-1"><span class="font-bold">Programação:</span> <span id="programaAtual" class="italic">Tocando as melhores!</span></p>
+
+          <div class="mt-4 flex items-center gap-4 text-gray-700">
+            <button id="btnPlay" class="btn-pop rounded-full p-3 shadow text-white"
+                    style="background:linear-gradient(135deg,#111827,#1F2937); box-shadow:0 10px 30px rgba(17,24,39,.35)">
+              <svg id="iconPlayPause" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <input id="volRange" type="range" min="0" max="1" step="0.01" value="0.8" class="w-56 accent-[#8B5CF6]">
+            <button id="btnReload" class="btn-pop rounded-full p-3 shadow" title="Atualizar stream"
+                    style="background:linear-gradient(135deg,#7C3AED,#A855F7); color:white; box-shadow:0 10px 30px rgba(124,58,237,.35)">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.65 6.35A7.95 7.95 0 0012 4V1L7 6l5 5V7a6 6 0 11-6 6H4a8 8 0 108-8c-1.66 0-3.2.51-4.47 1.38l1.42 1.42A5.97 5.97 0 0112 7a6 6 0 015.65-4.65z"/></svg>
+            </button>
+            <a href="https://habblive.in" target="_blank" rel="noopener"
+               class="btn-pop inline-flex items-center gap-2 rounded-full px-5 py-2 text-white font-semibold"
+               style="background:linear-gradient(135deg,#9333EA,#A855F7); box-shadow:0 10px 25px rgba(147,51,234,.35)">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M4 10v8h16v-8l-8-6-8 6zM2 20h20v2H2v-2z"/></svg>
+              Habblive
+            </a>
+            <span id="statusTxt" class="text-sm text-gray-600"></span>
+          </div>
+          <audio id="radioStream" preload="none" crossorigin="anonymous" playsinline></audio>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADS -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="rounded-xl bg-gray-100 h-[200px] flex items-center justify-center"><span class="text-2xl font-extrabold text-gray-800">ANUNCIE AQUI</span></div>
+      <div class="rounded-xl h-[200px] flex items-center justify-center text-white text-2xl font-extrabold" style="background:linear-gradient(135deg,var(--primary) 0%,var(--primary2) 100%);">ANUNCIE AQUI</div>
+      <div class="rounded-xl bg-gray-100 h-[200px] flex items-center justify-center"><span class="text-2xl font-extrabold text-gray-800">ANUNCIE AQUI</span></div>
+    </div>
+  </section>
+
+  <script>
+    // LIVE API
+    const API_URL = 'https://jdhfgjdth.onrender.com/';
+    const listenersEl = document.getElementById('listenersBadge');
+    const programaEl  = document.getElementById('programaAtual');
+    const nickEl      = document.getElementById('locutorNick');
+    const avatarImg   = document.getElementById('djAvatar');
+
+    function avatarUrl(nick){
+      return `https://habblive.in/imager_radio.php?user=${encodeURIComponent(nick)}&action=stay&size=l&head_direction=2&direction=2&gesture=sml`;
+    }
+
+    async function refreshLive(){
+      try{
+        const res = await fetch(API_URL, { cache: 'no-store' });
+        const data = await res.json();
+        const listeners = Number(data.currentListeners ?? 0);
+        listenersEl.textContent = isNaN(listeners) ? '0' : String(listeners);
+
+        const genre = (data.streamGenre ?? '').trim();
+        programaEl.textContent = genre === '' ? 'Tocando as melhores!' : genre;
+
+        const titleRaw = (data.streamTitle ?? '').trim();
+        const autoDJ   = /^radio\s*habblive$/i.test(titleRaw) || titleRaw === '';
+        const textNick   = autoDJ ? 'DJ Live' : titleRaw;
+        const avatarNick = autoDJ ? 'VisualDJ' : titleRaw;
+
+        nickEl.textContent = textNick;
+        avatarImg.src = avatarUrl(avatarNick);
+      }catch(e){ console.error('Erro API:', e); }
+    }
+    refreshLive(); setInterval(refreshLive, 30000);
+
+    // PLAYER
+    const audio = document.getElementById('radioStream');
+    const btnPlay = document.getElementById('btnPlay');
+    const iconPlayPause = document.getElementById('iconPlayPause');
+    const volRange = document.getElementById('volRange');
+    const btnReload = document.getElementById('btnReload');
+    const statusTxt = document.getElementById('statusTxt');
+
+    const URLS = [
+      'https://jdhfgjdth.onrender.com/stream',
+      'https://sonicpanel.oficialserver.com/8342/;',
+      'https://sonicpanel.oficialserver.com/8342/;mp3'
+    ];
+    let urlIndex = 0;
+    audio.volume = parseFloat(volRange.value || '0.8');
+
+    function setIcon(isPlaying){
+      iconPlayPause.innerHTML = isPlaying
+        ? '<rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect>'
+        : '<path d="M8 5v14l11-7z"/>';
+    }
+
+    async function tryPlay(next=false){
+      try{
+        if(next) urlIndex = (urlIndex + 1) % URLS.length;
+        const u = new URL(URLS[urlIndex]);
+        u.searchParams.set('t', Date.now().toString()); // bust cache
+        audio.src = u.toString();
+        statusTxt.textContent = 'Conectando...';
+        audio.load();
+        await audio.play();
+        setIcon(true);
+        statusTxt.textContent = 'Ao vivo';
+      }catch(e){
+        console.warn('Falha na URL', URLS[urlIndex], e);
+        if(!next){ await tryPlay(true); }
+        else{ statusTxt.textContent = 'Falha ao conectar'; setIcon(false); }
+      }
+    }
+
+    btnPlay.addEventListener('click', async () => {
+      if(audio.paused){ await tryPlay(false); }
+      else{ audio.pause(); setIcon(false); statusTxt.textContent = 'Pausado'; }
+    });
+    volRange.addEventListener('input', () => { audio.volume = parseFloat(volRange.value || '0.8'); });
+    btnReload.addEventListener('click', async () => { await tryPlay(false); });
+  </script>
+  <!-- Adicione este código no seu index.html, logo após o <body> ou antes do 
+<!-- RH LOGOUT CONFIRM MODAL -->
+<style>
+  .rh-modal-backdrop{position:fixed; inset:0; background:rgba(0,0,0,.5); display:none; align-items:center; justify-content:center; z-index:9999;}
+  .rh-modal{width:min(92vw,420px); background:#0f172a; color:#fff; border-radius:16px; box-shadow:0 30px 80px rgba(0,0,0,.45); transform:scale(.92); opacity:0; transition:.18s ease; padding:20px;}
+  .rh-modal.show{transform:scale(1); opacity:1;}
+  .rh-modal-header{font-weight:800; font-size:1.05rem; display:flex; align-items:center; gap:.55rem; margin-bottom:.6rem}
+  .rh-modal-body{opacity:.9; margin-bottom:1rem}
+  .rh-actions{display:flex; gap:.6rem; justify-content:flex-end;}
+  .rh-btn{border:0; border-radius:12px; padding:.6rem .9rem; cursor:pointer; font-weight:700}
+  .rh-btn.cancel{background:#e5e7eb; color:#111827}
+  .rh-btn.danger{background:#ef4444; color:#fff; box-shadow:0 10px 24px rgba(239,68,68,.35)}
+  .rh-icon{width:18px;height:18px; fill:currentColor}
+</style>
+<div id="rhConfirmBackdrop" class="rh-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rhConfirmTitle">
+  <div class="rh-modal" id="rhConfirmModal">
+    <div class="rh-modal-header">
+      <svg class="rh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10.012 10.012 0 0 0 12 2Zm1 15h-2v-2h2Zm0-4h-2V7h2Z"/></svg>
+      <span id="rhConfirmTitle">Sair da sua conta?</span>
+    </div>
+    <div class="rh-modal-body">Você tem certeza que deseja fazer logout agora?</div>
+    <div class="rh-actions">
+      <button type="button" id="rhCancelLogout" class="rh-btn cancel">Cancelar</button>
+      <button type="button" id="rhConfirmLogout" class="rh-btn danger">Deslogar</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  function qs(id){ return document.getElementById(id); }
+  function openConfirm(){
+    const bd = qs('rhConfirmBackdrop'); if(!bd) return false;
+    bd.style.display='flex';
+    const m = qs('rhConfirmModal'); if(m){ m.classList.add('show'); }
+    return true;
+  }
+  function closeConfirm(){
+    const bd = qs('rhConfirmBackdrop'); if(!bd) return;
+    bd.style.display='none';
+    const m = qs('rhConfirmModal'); if(m){ m.classList.remove('show'); }
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    const btn = document.getElementById('rhLogoutBtn');
+    if(btn){
+      btn.setAttribute('type','button');
+      btn.addEventListener('click', function(e){
+        e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation && e.stopImmediatePropagation();
+        openConfirm();
+      }, true);
+    }
+    const ok = qs('rhConfirmLogout');
+    const cancel = qs('rhCancelLogout');
+    if(cancel){ cancel.addEventListener('click', function(e){ e.preventDefault(); closeConfirm(); }); }
+    if(ok){
+      ok.addEventListener('click', async function(e){
+        e.preventDefault();
+        try{
+          await fetch('/api/logout.php', { method:'POST', headers:{'Content-Type':'application/json'}, credentials:'include' });
+        }catch(err){}
+        try{ localStorage.removeItem('rh_auth_user'); }catch(err){}
+        closeConfirm();
+        location.reload();
+      });
+    }
+    const bd = qs('rhConfirmBackdrop');
+    if(bd){
+      bd.addEventListener('click', function(e){ if(e.target === bd){ closeConfirm(); } });
+    }
+  });
+})();
+</script>
+
+<!-- RH THEMED LOGOUT MODAL + ENSURED BUTTON -->
+<style>
+  /* Container alinhado à direita dentro do nav/header */
+  nav #rhAuthWidget, header #rhAuthWidget{ margin-left:auto; display:flex; align-items:center; gap:.6rem; }
+  .rh-pill{
+    display:inline-flex; align-items:center; gap:.45rem;
+    background:#fff; color:#111827; padding:.38rem .75rem; border-radius:999px;
+    font-weight:700; box-shadow:0 4px 14px rgba(0,0,0,.08);
+  }
+  .rh-quit{
+    display:inline-flex; align-items:center; gap:.4rem;
+    border:0; border-radius:.7rem; padding:.5rem .9rem; cursor:pointer;
+    background:#ef4444; color:#fff; font-weight:800; letter-spacing:.2px;
+    box-shadow:0 10px 24px rgba(239,68,68,.35); transform:translateZ(0);
+    transition:transform .12s ease, filter .12s ease;
+  }
+  .rh-quit:hover{ transform:scale(1.04); filter:brightness(.98); }
+  .rh-quit:active{ transform:scale(.98); }
+
+  /* Backdrop e modal (tema roxo) */
+  .rhbd{position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:9999;
+        background:rgba(14,17,23,.55); backdrop-filter:blur(2px);}
+  .rhmd{ width:min(92vw, 540px); border-radius:22px; overflow:hidden; box-shadow:0 30px 100px rgba(0,0,0,.45);
+         transform:scale(.92); opacity:0; transition:transform .18s ease, opacity .18s ease;}
+  .rhmd.show{ transform:scale(1); opacity:1; }
+  .rhmd-head{ background:linear-gradient(90deg,#7c3aed,#a855f7); color:#fff; padding:14px 18px; font-weight:900; text-align:center; font-size:1.15rem; letter-spacing:.5px;}
+  .rhmd-body{ background:#fff; color:#0f172a; padding:20px 22px; text-align:center; }
+  .rhmd-body p{ font-size:1.05rem; margin:0 0 14px; }
+  .rhmd-actions{ display:flex; gap:.8rem; justify-content:center; padding:12px 18px 22px; background:#fff; }
+  .rhbtn{ border:0; border-radius:14px; padding:.7rem 1.4rem; font-weight:900; cursor:pointer; transform:translateZ(0);
+          transition:transform .12s ease, box-shadow .12s ease, filter .12s ease; }
+  .rhbtn:hover{ transform:scale(1.06); }
+  .rhbtn:active{ transform:scale(.98); }
+  .rhbtn-no{ background:#ede9fe; color:#4c1d95; box-shadow:0 10px 26px rgba(124,58,237,.22); }
+  .rhbtn-yes{ background:#a855f7; color:#fff; box-shadow:0 14px 34px rgba(168,85,247,.35); }
+  .rh-icon{ width:16px; height:16px; fill:currentColor; }
+</style>
+
+<div id="rhLogoutBackdrop" class="rhbd" role="dialog" aria-modal="true" aria-labelledby="rhLogoutTitle">
+  <div class="rhmd" id="rhLogoutModal">
+    <div class="rhmd-head" id="rhLogoutTitle">DESLOGAR?</div>
+    <div class="rhmd-body">
+      <p>Você realmente deseja <strong>deslogar</strong>?</p>
+    </div>
+    <div class="rhmd-actions">
+      <button type="button" id="rhCancelLogout" class="rhbtn rhbtn-no">Não</button>
+      <button type="button" id="rhConfirmLogout" class="rhbtn rhbtn-yes">Sim</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const KEY='rh_auth_user';
+  const getUser=()=>{ try{return JSON.parse(localStorage.getItem(KEY));}catch(e){ return null } };
+  const setUser=u=>localStorage.setItem(KEY, JSON.stringify(u));
+  const clearUser=()=>localStorage.removeItem(KEY);
+
+  // Garante que exista um botão Sair ao lado do chip
+  function ensureAuthUI(){
+    const nav = document.querySelector('nav') || document.querySelector('header');
+    if(!nav) return;
+    let wrap = document.getElementById('rhAuthWidget');
+    if(!wrap){
+      wrap = document.createElement('div');
+      wrap.id='rhAuthWidget';
+      wrap.style.display='none';
+      nav.appendChild(wrap);
+    }
+    // chip
+    if(!wrap.querySelector('.rh-pill')){
+      const chip = document.createElement('span');
+      chip.className='rh-pill';
+      chip.innerHTML = '<svg class="rh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-5 0-9 2.5-9 5.5A1.5 1.5 0 0 0 4.5 21h15A1.5 1.5 0 0 0 21 19.5C21 16.5 17 14 12 14Z"/></svg> <span id="rhUserName"></span>';
+      wrap.appendChild(chip);
+    }
+    // botão sair
+    if(!document.getElementById('rhLogoutBtn')){
+      const btn = document.createElement('button');
+      btn.id='rhLogoutBtn'; btn.type='button'; btn.className='rh-quit'; btn.title='Sair';
+      btn.innerHTML = '<svg class="rh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17v2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5v2H5v10ZM14.59 7.41 13.17 8.83 15.34 11H8v2h7.34l-2.17 2.17 1.42 1.42L20 12Z"/></svg><span>Sair</span>';
+      wrap.appendChild(btn);
+    }
+  }
+
+  function openModal(){
+    const bd=document.getElementById('rhLogoutBackdrop'); const md=document.getElementById('rhLogoutModal');
+    if(!bd||!md) return; bd.style.display='flex'; requestAnimationFrame(()=>md.classList.add('show'));
+  }
+  function closeModal(){
+    const bd=document.getElementById('rhLogoutBackdrop'); const md=document.getElementById('rhLogoutModal');
+    if(!bd||!md) return; md.classList.remove('show'); setTimeout(()=>bd.style.display='none', 120);
+  }
+
+  async function doLogout(){
+    try{ await fetch('/api/logout.php', { method:'POST', headers:{'Content-Type':'application/json'}, credentials:'include' }); }catch(e){}
+    clearUser(); location.reload();
+  }
+
+  function render(){
+    ensureAuthUI();
+    const u=getUser();
+    const wrap=document.getElementById('rhAuthWidget');
+    const nameEl=document.getElementById('rhUserName');
+    const loginBtn=document.getElementById('openLoginModalBtn');
+    if(!wrap||!nameEl) return;
+    if(u){
+      nameEl.textContent=u.username||'Usuário';
+      wrap.style.display='flex';
+      if(loginBtn) loginBtn.style.display='none';
+    }else{
+      wrap.style.display='none';
+      if(loginBtn) loginBtn.style.display='';
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    ensureAuthUI();
+    // Botão sair abre modal
+    document.addEventListener('click', function(e){
+      const t = e.target.closest('#rhLogoutBtn');
+      if(t){
+        e.preventDefault(); e.stopPropagation();
+        openModal();
+      }
+    }, true);
+
+    // Modal actions
+    document.addEventListener('click', function(e){
+      if(e.target.id==='rhCancelLogout'){ e.preventDefault(); closeModal(); }
+      if(e.target.id==='rhConfirmLogout'){ e.preventDefault(); doLogout(); }
+    });
+
+    const bd = document.getElementById('rhLogoutBackdrop');
+    if(bd){
+      bd.addEventListener('click', function(e){ if(e.target === bd) closeModal(); });
+    }
+
+    // Detecta sessão se não houver cache local
+    if(!getUser()){
+      fetch('/api/me.php').then(r=>r.json()).then(d=>{
+        if(d && d.logged && d.user){
+          setUser({ id:d.user.id||null, username:d.user.username||d.user.name||'Usuário', role_id:d.user.role_id||null });
+        }
+        render();
+      }).catch(()=>render());
+    }else{
+      render();
+    }
+  });
+})();
+</script>
+
+<!-- RH CUSTOM LOGOUT MODAL (purple themed) -->
+<style>
+  .rhbd{position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:9999;
+        background:rgba(14,17,23,.55); backdrop-filter:blur(2px);}
+  .rhmd{ width:min(92vw, 520px); border-radius:22px; overflow:hidden; box-shadow:0 30px 100px rgba(0,0,0,.45);
+         transform:scale(.9); opacity:0; transition:transform .18s ease, opacity .18s ease;}
+  .rhmd.show{ transform:scale(1); opacity:1; }
+  .rhmd-head{ background:linear-gradient(90deg,#7c3aed,#a855f7); color:#fff; padding:14px 18px; font-weight:900; text-align:center; font-size:1.15rem; letter-spacing:.5px;}
+  .rhmd-body{ background:#fff; color:#0f172a; padding:22px; text-align:center; }
+  .rhmd-body p{ font-size:1.05rem; margin:0 0 10px; }
+  .rhmd-actions{ display:flex; gap:.8rem; justify-content:center; padding:12px 18px 22px; background:#fff; }
+  .rhbtn{ border:0; border-radius:14px; padding:.7rem 1.4rem; font-weight:900; cursor:pointer; transform:translateZ(0);
+          transition:transform .12s ease, box-shadow .12s ease, filter .12s ease; }
+  .rhbtn:hover{ transform:scale(1.06); }
+  .rhbtn:active{ transform:scale(.98); }
+  .rhbtn-no{ background:#ede9fe; color:#4c1d95; box-shadow:0 10px 26px rgba(124,58,237,.22); }
+  .rhbtn-yes{ background:#a855f7; color:#fff; box-shadow:0 14px 34px rgba(168,85,247,.35); }
+</style>
+<div id="rhLogoutBackdrop" class="rhbd" role="dialog" aria-modal="true" aria-labelledby="rhLogoutTitle">
+  <div class="rhmd" id="rhLogoutModal">
+    <div class="rhmd-head" id="rhLogoutTitle">DESLOGAR?</div>
+    <div class="rhmd-body">
+      <p>Você realmente deseja <strong>deslogar</strong>?</p>
+    </div>
+    <div class="rhmd-actions">
+      <button type="button" id="rhCancelLogout" class="rhbtn rhbtn-no">Não</button>
+      <button type="button" id="rhConfirmLogout" class="rhbtn rhbtn-yes">Sim</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  function byId(id){ return document.getElementById(id); }
+  function openModal(){ const bd=byId('rhLogoutBackdrop'), md=byId('rhLogoutModal'); if(!bd||!md) return; bd.style.display='flex'; requestAnimationFrame(()=>md.classList.add('show')); }
+  function closeModal(){ const bd=byId('rhLogoutBackdrop'), md=byId('rhLogoutModal'); if(!bd||!md) return; md.classList.remove('show'); setTimeout(()=>bd.style.display='none', 120); }
+
+  function ensureLogoutButton(){
+    // tenta dentro do widget de auth
+    let wrap = byId('rhAuthWidget');
+    if(!wrap){
+      // tenta achar nav/header para colocar na direita sem quebrar layout
+      wrap = document.createElement('div'); wrap.id='rhAuthWidget'; wrap.style.display='none';
+      const nav = document.querySelector('nav') || document.querySelector('header');
+      if(nav) nav.appendChild(wrap); else document.body.appendChild(wrap);
+    }
+    if(!byId('rhLogoutBtn')){
+      const btn = document.createElement('button');
+      btn.id='rhLogoutBtn'; btn.type='button';
+      btn.style.cssText='display:inline-flex;align-items:center;gap:.4rem;border:0;border-radius:.7rem;padding:.5rem .9rem;cursor:pointer;background:#ef4444;color:#fff;font-weight:800;letter-spacing:.2px;box-shadow:0 10px 24px rgba(239,68,68,.35);';
+      btn.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor"><path d="M10 17v2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5v2H5v10ZM14.59 7.41 13.17 8.83 15.34 11H8v2h7.34l-2.17 2.17 1.42 1.42L20 12Z"/></svg><span>Sair</span>';
+      wrap.appendChild(btn);
+    }
+  }
+
+  async function doLogout(){
+    try{
+      await fetch('/api/logout.php', { method:'POST', headers:{'Content-Type':'application/json'}, credentials:'include' });
+    }catch(e){}
+    try{ localStorage.removeItem('rh_auth_user'); }catch(e){}
+    location.reload();
+  }
+
+  document.addEventListener('DOMContentLoaded', function(){
+    ensureLogoutButton();
+
+    // Abrir modal ao clicar em Sair
+    document.addEventListener('click', function(e){
+      const t = e.target.closest('#rhLogoutBtn');
+      if(!t) return;
+      e.preventDefault(); e.stopPropagation();
+      openModal();
+    }, true);
+
+    // Ações do modal
+    const bd = byId('rhLogoutBackdrop');
+    const cancel = byId('rhCancelLogout');
+    const ok = byId('rhConfirmLogout');
+    if(cancel){ cancel.addEventListener('click', function(ev){ ev.preventDefault(); closeModal(); }); }
+    if(ok){ ok.addEventListener('click', function(ev){ ev.preventDefault(); doLogout(); }); }
+    if(bd){ bd.addEventListener('click', function(e){ if(e.target===bd) closeModal(); }); }
+  });
+})();
+</script>
+
+<!-- RH MODAL + SCRIPT -->
+<style>
+  .rhbd{position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:9999; background:rgba(14,17,23,.55); backdrop-filter:blur(2px);}
+  .rhmd{ width:min(92vw, 520px); border-radius:22px; overflow:hidden; box-shadow:0 30px 100px rgba(0,0,0,.45); transform:scale(.9); opacity:0; transition:transform .18s ease, opacity .18s ease; }
+  .rhmd.show{ transform:scale(1); opacity:1; }
+  .rhmd-head{ background:linear-gradient(90deg,#7c3aed,#a855f7); color:#fff; padding:14px 18px; font-weight:900; text-align:center; font-size:1.15rem; letter-spacing:.5px;}
+  .rhmd-body{ background:#fff; color:#0f172a; padding:22px; text-align:center; }
+  .rhmd-actions{ display:flex; gap:.8rem; justify-content:center; padding:12px 18px 22px; background:#fff; }
+  .rhbtn{ border:0; border-radius:14px; padding:.7rem 1.4rem; font-weight:900; cursor:pointer; transition:transform .12s ease, box-shadow .12s ease; }
+  .rhbtn:hover{ transform:scale(1.06); } .rhbtn:active{ transform:scale(.98); }
+  .rhbtn-no{ background:#ede9fe; color:#4c1d95; box-shadow:0 10px 26px rgba(124,58,237,.22); }
+  .rhbtn-yes{ background:#a855f7; color:#fff; box-shadow:0 14px 34px rgba(168,85,247,.35); }
+</style>
+<div id="rhLogoutBackdrop" class="rhbd" role="dialog" aria-modal="true" aria-labelledby="rhLogoutTitle">
+  <div class="rhmd" id="rhLogoutModal">
+    <div class="rhmd-head" id="rhLogoutTitle">DESLOGAR?</div>
+    <div class="rhmd-body"><p>Você realmente deseja <strong>deslogar</strong>?</p></div>
+    <div class="rhmd-actions">
+      <button type="button" id="rhCancelLogout" class="rhbtn rhbtn-no">Não</button>
+      <button type="button" id="rhConfirmLogout" class="rhbtn rhbtn-yes">Sim</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const KEY='rh_auth_user';
+  const getUser=()=>{ try{const v=localStorage.getItem(KEY); return v?JSON.parse(v):null }catch(e){ return null } };
+  const setUser=u=>localStorage.setItem(KEY, JSON.stringify(u));
+  const clearUser=()=>localStorage.removeItem(KEY);
+
+  function render(){
+    const u=getUser();
+    const wrap=document.getElementById('rhAuthWidget');
+    const nameEl=document.getElementById('rhUserName');
+    const loginBtn=document.getElementById('openLoginModalBtn');
+    if(!wrap||!nameEl) return;
+    if(u){
+      nameEl.textContent = u.username || u.name || 'Usuário';
+      wrap.style.display='flex';
+      if(loginBtn) loginBtn.style.display='none';
+    }else{
+      wrap.style.display='none';
+      if(loginBtn) loginBtn.style.display='';
+    }
+  }
+  function openModal(){ const bd=document.getElementById('rhLogoutBackdrop'); const md=document.getElementById('rhLogoutModal'); if(!bd||!md) return; bd.style.display='flex'; requestAnimationFrame(()=>md.classList.add('show')); }
+  function closeModal(){ const bd=document.getElementById('rhLogoutBackdrop'); const md=document.getElementById('rhLogoutModal'); if(!bd||!md) return; md.classList.remove('show'); setTimeout(()=>bd.style.display='none', 120); }
+  async function doLogout(){ try{ await fetch('/api/logout.php',{method:'POST', headers:{'Content-Type':'application/json'}, credentials:'include'}); }catch(e){} clearUser(); location.reload(); }
+
+  document.addEventListener('DOMContentLoaded', function(){
+    // Bind logout button to open modal
+    document.addEventListener('click', function(e){
+      const t=e.target.closest('#rhLogoutBtn');
+      if(t){ e.preventDefault(); e.stopPropagation(); openModal(); }
+    }, true);
+    // Modal actions
+    const cancel=document.getElementById('rhCancelLogout');
+    const ok=document.getElementById('rhConfirmLogout');
+    const bd=document.getElementById('rhLogoutBackdrop');
+    if(cancel) cancel.addEventListener('click', function(e){ e.preventDefault(); closeModal(); });
+    if(ok) ok.addEventListener('click', function(e){ e.preventDefault(); doLogout(); });
+    if(bd) bd.addEventListener('click', function(e){ if(e.target===bd) closeModal(); });
+
+    // Try backend if no cache
+    if(!getUser()){
+      fetch('/api/me.php', {credentials:'include'}).then(r=>r.json()).then(d=>{
+        if(d && d.logged && d.user){ setUser({id:d.user.id||null, username:d.user.username||d.user.name||'Usuário'}); }
+        render();
+      }).catch(()=>render());
+    }else{
+      render();
+    }
+  });
+
+  // Expose helper for login success to unify flows
+  window.RHAuth = window.RHAuth || {};
+  window.RHAuth.loginSuccess = function(user){
+    setUser({id:user.id||null, username:user.username||user.name||'Usuário', role_id:user.role_id||null});
+    render();
+  };
+})();
+</script>
+
+</body> -->
+
+<!-- Modal de Login/Registro -->
+<div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm" style="display: none;">
+    <div class="relative w-full max-w-md mx-4">
+        <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-[#7C3AED] to-[#A855F7] p-6 text-center relative">
+                <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-white/80 hover:text-white transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+                
+                <h2 id="modalTitle" class="text-2xl font-bold text-white">Login</h2>
+            </div>
+            
+            <!-- Avatar Display -->
+            <div class="bg-gray-50 py-6">
+                <div class="flex justify-center">
+                    <img id="avatarDisplay" 
+                         src="https://habblive.in/imager_radio.php?user=visualbranco&action=stay&size=l&head_direction=2&direction=2&gesture=sml" 
+                         alt="Avatar" 
+                         class="w-24 h-24 object-contain"
+                         style="image-rendering: pixelated; image-rendering: crisp-edges;">
+                </div>
+            </div>
+            
+            <!-- Conteúdo -->
+            <div class="p-6">
+                <!-- Login Form -->
+                <form id="loginForm" class="space-y-4">
+                    <div>
+                        <input type="text" 
+                               id="loginUsername" 
+                               placeholder="Usuário" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                               onkeyup="updateAvatar(this.value)"
+                               required>
+                    </div>
+                    <div>
+                        <input type="password" 
+                               id="loginPassword" 
+                               placeholder="Senha" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                               required>
+                    </div>
+                    <div class="text-right">
+                        <a href="#" onclick="alert('Contate um administrador para recuperar sua senha')" class="text-sm text-purple-600 hover:underline">Esqueceu a senha?</a>
+                    </div>
+                    <div id="loginError" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-2 rounded-lg text-sm"></div>
+                    <button type="submit" 
+                            class="w-full py-3 bg-gradient-to-r from-[#7C3AED] to-[#A855F7] text-white font-bold rounded-lg hover:opacity-90 transition transform hover:scale-[1.02] active:scale-[0.98]">
+                        Entrar
+                    </button>
+                    <button type="button" 
+                            onclick="switchToRegister()"
+                            class="w-full py-3 bg-gray-100 text-gray-700 font-bold rounded-lg hover:bg-gray-200 transition">
+                        Criar conta
+                    </button>
+                </form>
+                
+                <!-- Register Form -->
+                <form id="registerForm" class="space-y-4 hidden">
+                    <div>
+                        <input type="text" 
+                               id="registerUsername" 
+                               placeholder="Usuário do Habblive" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                               onkeyup="updateAvatar(this.value)"
+                               required>
+                    </div>
+                    <div>
+                        <input type="password" 
+                               id="registerPassword" 
+                               placeholder="Senha" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                               required>
+                    </div>
+                    <div>
+                        <input type="password" 
+                               id="registerPasswordConfirm" 
+                               placeholder="Repita a senha" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                               required>
+                    </div>
+                    
+                    <!-- Código de Verificação -->
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                        <p class="text-sm font-semibold text-gray-700 mb-2">Coloque <span class="text-purple-600" id="verificationCode">RH-XXXXXX</span> em sua missão!</p>
+                        <p class="text-xs text-gray-600">Entre no Habblive e coloque este código na sua missão para confirmar que a conta é sua.</p>
+                    </div>
+                    
+                    <div id="registerError" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-2 rounded-lg text-sm"></div>
+                    <div id="registerSuccess" class="hidden bg-green-50 border border-green-200 text-green-700 px-4 py-2 rounded-lg text-sm"></div>
+                    
+                    <button type="submit" 
+                            class="w-full py-3 bg-gradient-to-r from-[#7C3AED] to-[#A855F7] text-white font-bold rounded-lg hover:opacity-90 transition transform hover:scale-[1.02] active:scale-[0.98]">
+                        Criar conta
+                    </button>
+                    <button type="button" 
+                            onclick="switchToLogin()"
+                            class="w-full py-3 bg-gray-100 text-gray-700 font-bold rounded-lg hover:bg-gray-200 transition">
+                        Voltar ao login
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript do Sistema de Autenticação -->
+<script>
+// Variáveis globais
+let verificationCode = '';
+
+// Gera código de verificação aleatório
+function generateVerificationCode() {
+    const code = 'RH-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+    verificationCode = code;
+    const codeElement = document.getElementById('verificationCode');
+    if (codeElement) codeElement.textContent = code;
+    return code;
+}
+
+// Atualiza avatar baseado no nickname
+function updateAvatar(nickname) {
+    const avatarDisplay = document.getElementById('avatarDisplay');
+    const user = nickname.trim() || 'visualbranco';
+    avatarDisplay.src = `https://habblive.in/imager_radio.php?user=${encodeURIComponent(user)}&action=stay&size=l&head_direction=2&direction=2&gesture=sml`;
+}
+
+// Abre o modal de autenticação
+function openAuthModal() {
+    const modal = document.getElementById('authModal');
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    generateVerificationCode();
+}
+
+// Fecha o modal
+function closeAuthModal() {
+    const modal = document.getElementById('authModal');
+    modal.style.display = 'none';
+    document.body.style.overflow = 'auto';
+    
+    // Limpa os formulários
+    document.getElementById('loginForm').reset();
+    document.getElementById('registerForm').reset();
+    document.getElementById('loginError').classList.add('hidden');
+    document.getElementById('registerError').classList.add('hidden');
+    document.getElementById('registerSuccess').classList.add('hidden');
+    
+    // Reseta avatar
+    updateAvatar('');
+}
+
+// Alterna para registro
+function switchToRegister() {
+    document.getElementById('modalTitle').textContent = 'Criar conta';
+    document.getElementById('loginForm').classList.add('hidden');
+    document.getElementById('registerForm').classList.remove('hidden');
+    generateVerificationCode();
+    updateAvatar('');
+}
+
+// Alterna para login
+function switchToLogin() {
+    document.getElementById('modalTitle').textContent = 'Login';
+    document.getElementById('registerForm').classList.add('hidden');
+    document.getElementById('loginForm').classList.remove('hidden');
+    updateAvatar('');
+}
+
+// Login
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const username = document.getElementById('loginUsername').value;
+    const password = document.getElementById('loginPassword').value;
+    const errorDiv = document.getElementById('loginError');
+    
+    try {
+        const response = await fetch('/api/login.php', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({username, password})
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            // Salva dados no localStorage
+            localStorage.setItem('user', JSON.stringify(data.user));
+            
+            // Atualiza interface
+            updateUserInterface(data.user);
+            
+            // Fecha modal
+            closeAuthModal();
+            
+            // Recarrega a página para atualizar a interface
+            location.reload();
+        } else {
+            errorDiv.textContent = data.message || 'Usuário ou senha incorretos';
+            errorDiv.classList.remove('hidden');
+        }
+    } catch (error) {
+        errorDiv.textContent = 'Erro ao fazer login. Tente novamente.';
+        errorDiv.classList.remove('hidden');
+    }
+});
+
+// Registro
+document.getElementById('registerForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const username = document.getElementById('registerUsername').value;
+    const password = document.getElementById('registerPassword').value;
+    const passwordConfirm = document.getElementById('registerPasswordConfirm').value;
+    const errorDiv = document.getElementById('registerError');
+    const successDiv = document.getElementById('registerSuccess');
+    
+    // Limpa mensagens
+    errorDiv.classList.add('hidden');
+    successDiv.classList.add('hidden');
+    
+    // Validações
+    if (password !== passwordConfirm) {
+        errorDiv.textContent = 'As senhas não coincidem';
+        errorDiv.classList.remove('hidden');
+        return;
+    }
+    
+    if (password.length < 6) {
+        errorDiv.textContent = 'A senha deve ter pelo menos 6 caracteres';
+        errorDiv.classList.remove('hidden');
+        return;
+    }
+    
+    try {
+        // Verifica a missão via API do Habblive
+        successDiv.textContent = 'Verificando missão no Habblive...';
+        successDiv.classList.remove('hidden');
+        
+        const habbliveResponse = await fetch(`/api/check-habbo.php?username=${encodeURIComponent(username)}`);
+        const habbliveData = await habbliveResponse.json();
+        
+        if (!habbliveData || !habbliveData.motto) {
+            errorDiv.textContent = 'Usuário não encontrado no Habblive';
+            errorDiv.classList.remove('hidden');
+            successDiv.classList.add('hidden');
+            return;
+        }
+        
+        if (!habbliveData.motto.includes(verificationCode)) {
+            errorDiv.textContent = `Por favor, coloque o código ${verificationCode} na sua missão no Habblive`;
+            errorDiv.classList.remove('hidden');
+            successDiv.classList.add('hidden');
+            return;
+        }
+        
+        // Registra o usuário
+        successDiv.textContent = 'Criando conta...';
+        
+        const response = await fetch('/api/register.php', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                username,
+                password,
+                habbo_name: username,
+                verification_code: verificationCode
+            })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            successDiv.textContent = 'Conta criada com sucesso! Fazendo login...';
+            successDiv.classList.remove('hidden');
+            
+            // Faz login automático
+            setTimeout(() => {
+                document.getElementById('loginUsername').value = username;
+                document.getElementById('loginPassword').value = password;
+                switchToLogin();
+                document.getElementById('loginForm').dispatchEvent(new Event('submit'));
+            }, 1500);
+        } else {
+            errorDiv.textContent = data.message || 'Erro ao criar conta';
+            errorDiv.classList.remove('hidden');
+            successDiv.classList.add('hidden');
+        }
+    } catch (error) {
+        console.error('Erro:', error);
+        errorDiv.textContent = 'Erro ao verificar dados. Tente novamente.';
+        errorDiv.classList.remove('hidden');
+        successDiv.classList.add('hidden');
+    }
+});
+
+// Atualiza interface do usuário após login
+function updateUserInterface(user) {
+    // Substitui o botão de login pelo nome do usuário
+    const loginButtons = document.querySelectorAll('button');
+    loginButtons.forEach(btn => {
+        if (btn.textContent.includes('Login')) {
+            btn.textContent = user.username;
+            btn.onclick = () => {
+                if (confirm('Deseja sair?')) {
+                    localStorage.removeItem('user');
+                    location.reload();
+                }
+            };
+        }
+    });
+}
+
+// Verifica se já está logado ao carregar a página
+document.addEventListener('DOMContentLoaded', function() {
+    const user = localStorage.getItem('user');
+    if (user) {
+        updateUserInterface(JSON.parse(user));
+    }
+});
+
+// Atualiza o botão de login existente para abrir o modal
+document.addEventListener('DOMContentLoaded', function() {
+    const loginButtons = document.querySelectorAll('button');
+    loginButtons.forEach(btn => {
+        if (btn.textContent.includes('Login')) {
+            btn.onclick = openAuthModal;
+        }
+    });
+});
+</script>
+<!-- Modal de Login/Registro -->
+<div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm" style="display: none;">
+    <div class="relative w-full max-w-md mx-4">
+        <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-[#7C3AED] to-[#A855F7] p-6 text-center relative">
+                <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-white/80 hover:text-white transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+                
+                <h2 id="modalTitle" class="text-2xl font-bold text-white">Login</h2>
+            </div>
+            
+            <!-- Avatar Display -->
+            <div class="bg-gray-50 py-6">
+                <div class="flex justify-center">
+                    <img id="avatarDisplay" 
+                         src="https://habblive.in/imager_radio.php?user=visualbranco&action=stay&size=l&head_direction=2&direction=2&gesture=sml" 
+                         alt="Avatar" 
+                         class="w-24 h-24 object-contain"
+                         style="image-rendering: pixelated; image-rendering: crisp-edges;">
+                </div>
+            </div>
+            
+            <!-- Conteúdo -->
+            <div class="p-6">
+                <!-- Login Form -->
+                <form id="loginForm" class="space-y-4">
+                    <div>
+                        <input type="text" 
+                               id="loginUsername" 
+                               placeholder="Usuário" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                               onkeyup="updateAvatar(this.value)"
+                               required>
+                    </div>
+                    <div>
+                        <input type="password" 
+                               id="loginPassword" 
+                               placeholder="Senha" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                               required>
+                    </div>
+                    <div class="text-right">
+                        <a href="#" onclick="alert('Contate um administrador para recuperar sua senha')" class="text-sm text-purple-600 hover:underline">Esqueceu a senha?</a>
+                    </div>
+                    <div id="loginError" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-2 rounded-lg text-sm"></div>
+                    <button type="submit" 
+                            class="w-full py-3 bg-gradient-to-r from-[#7C3AED] to-[#A855F7] text-white font-bold rounded-lg hover:opacity-90 transition transform hover:scale-[1.02] active:scale-[0.98]">
+                        Entrar
+                    </button>
+                    <button type="button" 
+                            onclick="switchToRegister()"
+                            class="w-full py-3 bg-gray-100 text-gray-700 font-bold rounded-lg hover:bg-gray-200 transition">
+                        Criar conta
+                    </button>
+                </form>
+                
+                <!-- Register Form -->
+                <form id="registerForm" class="space-y-4 hidden">
+                    <div>
+                        <input type="text" 
+                               id="registerUsername" 
+                               placeholder="Usuário do Habblive" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                               onkeyup="updateAvatar(this.value)"
+                               required>
+                    </div>
+                    <div>
+                        <input type="password" 
+                               id="registerPassword" 
+                               placeholder="Senha" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                               required>
+                    </div>
+                    <div>
+                        <input type="password" 
+                               id="registerPasswordConfirm" 
+                               placeholder="Repita a senha" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                               required>
+                    </div>
+                    
+                    <!-- Código de Verificação -->
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                        <p class="text-sm font-semibold text-gray-700 mb-2">Coloque <span class="text-purple-600" id="verificationCode">RH-XXXXXX</span> em sua missão!</p>
+                        <p class="text-xs text-gray-600">Entre no Habblive e coloque este código na sua missão para confirmar que a conta é sua.</p>
+                    </div>
+                    
+                    <div id="registerError" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-2 rounded-lg text-sm"></div>
+                    <div id="registerSuccess" class="hidden bg-green-50 border border-green-200 text-green-700 px-4 py-2 rounded-lg text-sm"></div>
+                    
+                    <button type="submit" 
+                            class="w-full py-3 bg-gradient-to-r from-[#7C3AED] to-[#A855F7] text-white font-bold rounded-lg hover:opacity-90 transition transform hover:scale-[1.02] active:scale-[0.98]">
+                        Criar conta
+                    </button>
+                    <button type="button" 
+                            onclick="switchToLogin()"
+                            class="w-full py-3 bg-gray-100 text-gray-700 font-bold rounded-lg hover:bg-gray-200 transition">
+                        Voltar ao login
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript do Sistema de Autenticação -->
+<script>
+// Variáveis globais
+let verificationCode = '';
+
+// Gera código de verificação aleatório
+function generateVerificationCode() {
+    const code = 'RH-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+    verificationCode = code;
+    const codeElement = document.getElementById('verificationCode');
+    if (codeElement) codeElement.textContent = code;
+    return code;
+}
+
+// Atualiza avatar baseado no nickname
+function updateAvatar(nickname) {
+    const avatarDisplay = document.getElementById('avatarDisplay');
+    const user = nickname.trim() || 'visualbranco';
+    avatarDisplay.src = `https://habblive.in/imager_radio.php?user=${encodeURIComponent(user)}&action=stay&size=l&head_direction=2&direction=2&gesture=sml`;
+}
+
+// Abre o modal de autenticação
+function openAuthModal() {
+    const modal = document.getElementById('authModal');
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    generateVerificationCode();
+}
+
+// Fecha o modal
+function closeAuthModal() {
+    const modal = document.getElementById('authModal');
+    modal.style.display = 'none';
+    document.body.style.overflow = 'auto';
+    
+    // Limpa os formulários
+    document.getElementById('loginForm').reset();
+    document.getElementById('registerForm').reset();
+    document.getElementById('loginError').classList.add('hidden');
+    document.getElementById('registerError').classList.add('hidden');
+    document.getElementById('registerSuccess').classList.add('hidden');
+    
+    // Reseta avatar
+    updateAvatar('');
+}
+
+// Alterna para registro
+function switchToRegister() {
+    document.getElementById('modalTitle').textContent = 'Criar conta';
+    document.getElementById('loginForm').classList.add('hidden');
+    document.getElementById('registerForm').classList.remove('hidden');
+    generateVerificationCode();
+    updateAvatar('');
+}
+
+// Alterna para login
+function switchToLogin() {
+    document.getElementById('modalTitle').textContent = 'Login';
+    document.getElementById('registerForm').classList.add('hidden');
+    document.getElementById('loginForm').classList.remove('hidden');
+    updateAvatar('');
+}
+
+// Login
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const username = document.getElementById('loginUsername').value;
+    const password = document.getElementById('loginPassword').value;
+    const errorDiv = document.getElementById('loginError');
+    
+    try {
+        const response = await fetch('/api/login.php', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({username, password})
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            // Salva dados no localStorage
+            localStorage.setItem('user', JSON.stringify(data.user));
+            
+            // Atualiza interface
+            updateUserInterface(data.user);
+            
+            // Fecha modal
+            closeAuthModal();
+            
+            // Recarrega a página para atualizar a interface
+            location.reload();
+        } else {
+            errorDiv.textContent = data.message || 'Usuário ou senha incorretos';
+            errorDiv.classList.remove('hidden');
+        }
+    } catch (error) {
+        errorDiv.textContent = 'Erro ao fazer login. Tente novamente.';
+        errorDiv.classList.remove('hidden');
+    }
+});
+
+// Registro
+document.getElementById('registerForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const username = document.getElementById('registerUsername').value;
+    const password = document.getElementById('registerPassword').value;
+    const passwordConfirm = document.getElementById('registerPasswordConfirm').value;
+    const errorDiv = document.getElementById('registerError');
+    const successDiv = document.getElementById('registerSuccess');
+    
+    // Limpa mensagens
+    errorDiv.classList.add('hidden');
+    successDiv.classList.add('hidden');
+    
+    // Validações
+    if (password !== passwordConfirm) {
+        errorDiv.textContent = 'As senhas não coincidem';
+        errorDiv.classList.remove('hidden');
+        return;
+    }
+    
+    if (password.length < 6) {
+        errorDiv.textContent = 'A senha deve ter pelo menos 6 caracteres';
+        errorDiv.classList.remove('hidden');
+        return;
+    }
+    
+    try {
+        // Verifica a missão via API do Habblive (usando proxy PHP para evitar CORS)
+        successDiv.textContent = 'Verificando missão no Habblive...';
+        successDiv.classList.remove('hidden');
+        
+        const habbliveResponse = await fetch(`/api/check-habbo.php?username=${encodeURIComponent(username)}`);
+        const habbliveData = await habbliveResponse.json();
+        
+        if (!habbliveData || !habbliveData.motto) {
+            errorDiv.textContent = 'Usuário não encontrado no Habblive';
+            errorDiv.classList.remove('hidden');
+            successDiv.classList.add('hidden');
+            return;
+        }
+        
+        if (!habbliveData.motto.includes(verificationCode)) {
+            errorDiv.textContent = `Por favor, coloque o código ${verificationCode} na sua missão no Habblive`;
+            errorDiv.classList.remove('hidden');
+            successDiv.classList.add('hidden');
+            return;
+        }
+        
+        // Registra o usuário
+        successDiv.textContent = 'Criando conta...';
+        
+        const response = await fetch('/api/register.php', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                username,
+                password,
+                habbo_name: username,
+                verification_code: verificationCode
+            })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            successDiv.textContent = 'Conta criada com sucesso! Fazendo login...';
+            successDiv.classList.remove('hidden');
+            
+            // Faz login automático
+            setTimeout(() => {
+                document.getElementById('loginUsername').value = username;
+                document.getElementById('loginPassword').value = password;
+                switchToLogin();
+                document.getElementById('loginForm').dispatchEvent(new Event('submit'));
+            }, 1500);
+        } else {
+            errorDiv.textContent = data.message || 'Erro ao criar conta';
+            errorDiv.classList.remove('hidden');
+            successDiv.classList.add('hidden');
+        }
+    } catch (error) {
+        console.error('Erro:', error);
+        errorDiv.textContent = 'Erro ao verificar dados. Tente novamente.';
+        errorDiv.classList.remove('hidden');
+        successDiv.classList.add('hidden');
+    }
+});
+
+// Atualiza interface do usuário após login
+function updateUserInterface(user) {
+    // Substitui o botão de login pelo nome do usuário
+    const loginButtons = document.querySelectorAll('button');
+    loginButtons.forEach(btn => {
+        if (btn.textContent.includes('Login')) {
+            btn.textContent = user.username;
+            btn.onclick = () => {
+                if (confirm('Deseja sair?')) {
+                    localStorage.removeItem('user');
+                    location.reload();
+                }
+            };
+        }
+    });
+}
+
+// Verifica se já está logado ao carregar a página
+document.addEventListener('DOMContentLoaded', function() {
+    const user = localStorage.getItem('user');
+    if (user) {
+        updateUserInterface(JSON.parse(user));
+    }
+});
+
+// Atualiza o botão de login existente para abrir o modal
+document.addEventListener('DOMContentLoaded', function() {
+    const loginButtons = document.querySelectorAll('button');
+    loginButtons.forEach(btn => {
+        if (btn.textContent.includes('Login')) {
+            btn.onclick = openAuthModal;
+        }
+    });
+});
+</script>
+<!-- Adicione este código no seu index.html, logo após o <body> ou antes do 
+<!-- RH MODAL + SCRIPT -->
+<style>
+  .rhbd{position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:9999; background:rgba(14,17,23,.55); backdrop-filter:blur(2px);}
+  .rhmd{ width:min(92vw, 520px); border-radius:22px; overflow:hidden; box-shadow:0 30px 100px rgba(0,0,0,.45); transform:scale(.9); opacity:0; transition:transform .18s ease, opacity .18s ease; }
+  .rhmd.show{ transform:scale(1); opacity:1; }
+  .rhmd-head{ background:linear-gradient(90deg,#7c3aed,#a855f7); color:#fff; padding:14px 18px; font-weight:900; text-align:center; font-size:1.15rem; letter-spacing:.5px;}
+  .rhmd-body{ background:#fff; color:#0f172a; padding:22px; text-align:center; }
+  .rhmd-actions{ display:flex; gap:.8rem; justify-content:center; padding:12px 18px 22px; background:#fff; }
+  .rhbtn{ border:0; border-radius:14px; padding:.7rem 1.4rem; font-weight:900; cursor:pointer; transition:transform .12s ease, box-shadow .12s ease; }
+  .rhbtn:hover{ transform:scale(1.06); } .rhbtn:active{ transform:scale(.98); }
+  .rhbtn-no{ background:#ede9fe; color:#4c1d95; box-shadow:0 10px 26px rgba(124,58,237,.22); }
+  .rhbtn-yes{ background:#a855f7; color:#fff; box-shadow:0 14px 34px rgba(168,85,247,.35); }
+</style>
+<div id="rhLogoutBackdrop" class="rhbd" role="dialog" aria-modal="true" aria-labelledby="rhLogoutTitle">
+  <div class="rhmd" id="rhLogoutModal">
+    <div class="rhmd-head" id="rhLogoutTitle">DESLOGAR?</div>
+    <div class="rhmd-body"><p>Você realmente deseja <strong>deslogar</strong>?</p></div>
+    <div class="rhmd-actions">
+      <button type="button" id="rhCancelLogout" class="rhbtn rhbtn-no">Não</button>
+      <button type="button" id="rhConfirmLogout" class="rhbtn rhbtn-yes">Sim</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const KEY='rh_auth_user';
+  const getUser=()=>{ try{const v=localStorage.getItem(KEY); return v?JSON.parse(v):null }catch(e){ return null } };
+  const setUser=u=>localStorage.setItem(KEY, JSON.stringify(u));
+  const clearUser=()=>localStorage.removeItem(KEY);
+
+  function render(){
+    const u=getUser();
+    const wrap=document.getElementById('rhAuthWidget');
+    const nameEl=document.getElementById('rhUserName');
+    const loginBtn=document.getElementById('openLoginModalBtn');
+    if(!wrap||!nameEl) return;
+    if(u){
+      nameEl.textContent = u.username || u.name || 'Usuário';
+      wrap.style.display='flex';
+      if(loginBtn) loginBtn.style.display='none';
+    }else{
+      wrap.style.display='none';
+      if(loginBtn) loginBtn.style.display='';
+    }
+  }
+  function openModal(){ const bd=document.getElementById('rhLogoutBackdrop'); const md=document.getElementById('rhLogoutModal'); if(!bd||!md) return; bd.style.display='flex'; requestAnimationFrame(()=>md.classList.add('show')); }
+  function closeModal(){ const bd=document.getElementById('rhLogoutBackdrop'); const md=document.getElementById('rhLogoutModal'); if(!bd||!md) return; md.classList.remove('show'); setTimeout(()=>bd.style.display='none', 120); }
+  async function doLogout(){ try{ await fetch('/api/logout.php',{method:'POST', headers:{'Content-Type':'application/json'}, credentials:'include'}); }catch(e){} clearUser(); location.reload(); }
+
+  document.addEventListener('DOMContentLoaded', function(){
+    // Bind logout button to open modal
+    document.addEventListener('click', function(e){
+      const t=e.target.closest('#rhLogoutBtn');
+      if(t){ e.preventDefault(); e.stopPropagation(); openModal(); }
+    }, true);
+    // Modal actions
+    const cancel=document.getElementById('rhCancelLogout');
+    const ok=document.getElementById('rhConfirmLogout');
+    const bd=document.getElementById('rhLogoutBackdrop');
+    if(cancel) cancel.addEventListener('click', function(e){ e.preventDefault(); closeModal(); });
+    if(ok) ok.addEventListener('click', function(e){ e.preventDefault(); doLogout(); });
+    if(bd) bd.addEventListener('click', function(e){ if(e.target===bd) closeModal(); });
+
+    // Try backend if no cache
+    if(!getUser()){
+      fetch('/api/me.php', {credentials:'include'}).then(r=>r.json()).then(d=>{
+        if(d && d.logged && d.user){ setUser({id:d.user.id||null, username:d.user.username||d.user.name||'Usuário'}); }
+        render();
+      }).catch(()=>render());
+    }else{
+      render();
+    }
+  });
+
+  // Expose helper for login success to unify flows
+  window.RHAuth = window.RHAuth || {};
+  window.RHAuth.loginSuccess = function(user){
+    setUser({id:user.id||null, username:user.username||user.name||'Usuário', role_id:user.role_id||null});
+    render();
+  };
+})();
+</script>
+
+</body> -->
+
+<!-- Modal de Login/Registro -->
+<div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm" style="display: none;">
+    <div class="relative w-full max-w-md mx-4">
+        <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-[#7C3AED] to-[#A855F7] p-6 text-center relative">
+                <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-white/80 hover:text-white transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+                
+                <h2 id="modalTitle" class="text-2xl font-bold text-white">Login</h2>
+            </div>
+            
+            <!-- Avatar Display -->
+            <div class="bg-gray-50 py-6">
+                <div class="flex justify-center">
+                    <img id="avatarDisplay" 
+                         src="https://habblive.in/imager_radio.php?user=visualbranco&action=stay&size=l&head_direction=2&direction=2&gesture=sml" 
+                         alt="Avatar" 
+                         class="w-24 h-24 object-contain"
+                         style="image-rendering: pixelated; image-rendering: crisp-edges;">
+                </div>
+            </div>
+            
+            <!-- Conteúdo -->
+            <div class="p-6">
+                <!-- Login Form -->
+                <form id="loginForm" class="space-y-4">
+                    <div>
+                        <input type="text" 
+                               id="loginUsername" 
+                               placeholder="Usuário" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                               onkeyup="updateAvatar(this.value)"
+                               required>
+                    </div>
+                    <div>
+                        <input type="password" 
+                               id="loginPassword" 
+                               placeholder="Senha" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                               required>
+                    </div>
+                    <div class="text-right">
+                        <a href="#" onclick="alert('Contate um administrador para recuperar sua senha')" class="text-sm text-purple-600 hover:underline">Esqueceu a senha?</a>
+                    </div>
+                    <div id="loginError" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-2 rounded-lg text-sm"></div>
+                    <button type="submit" 
+                            class="w-full py-3 bg-gradient-to-r from-[#7C3AED] to-[#A855F7] text-white font-bold rounded-lg hover:opacity-90 transition transform hover:scale-[1.02] active:scale-[0.98]">
+                        Entrar
+                    </button>
+                    <button type="button" 
+                            onclick="switchToRegister()"
+                            class="w-full py-3 bg-gray-100 text-gray-700 font-bold rounded-lg hover:bg-gray-200 transition">
+                        Criar conta
+                    </button>
+                </form>
+                
+                <!-- Register Form -->
+                <form id="registerForm" class="space-y-4 hidden">
+                    <div>
+                        <input type="text" 
+                               id="registerUsername" 
+                               placeholder="Usuário do Habblive" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                               onkeyup="updateAvatar(this.value)"
+                               required>
+                    </div>
+                    <div>
+                        <input type="password" 
+                               id="registerPassword" 
+                               placeholder="Senha" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                               required>
+                    </div>
+                    <div>
+                        <input type="password" 
+                               id="registerPasswordConfirm" 
+                               placeholder="Repita a senha" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                               required>
+                    </div>
+                    
+                    <!-- Código de Verificação -->
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                        <p class="text-sm font-semibold text-gray-700 mb-2">Coloque <span class="text-purple-600" id="verificationCode">RH-XXXXXX</span> em sua missão!</p>
+                        <p class="text-xs text-gray-600">Entre no Habblive e coloque este código na sua missão para confirmar que a conta é sua.</p>
+                    </div>
+                    
+                    <div id="registerError" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-2 rounded-lg text-sm"></div>
+                    <div id="registerSuccess" class="hidden bg-green-50 border border-green-200 text-green-700 px-4 py-2 rounded-lg text-sm"></div>
+                    
+                    <button type="submit" 
+                            class="w-full py-3 bg-gradient-to-r from-[#7C3AED] to-[#A855F7] text-white font-bold rounded-lg hover:opacity-90 transition transform hover:scale-[1.02] active:scale-[0.98]">
+                        Criar conta
+                    </button>
+                    <button type="button" 
+                            onclick="switchToLogin()"
+                            class="w-full py-3 bg-gray-100 text-gray-700 font-bold rounded-lg hover:bg-gray-200 transition">
+                        Voltar ao login
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript do Sistema de Autenticação -->
+<script>
+// Variáveis globais
+let verificationCode = '';
+
+// Gera código de verificação aleatório
+function generateVerificationCode() {
+    const code = 'RH-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+    verificationCode = code;
+    const codeElement = document.getElementById('verificationCode');
+    if (codeElement) codeElement.textContent = code;
+    return code;
+}
+
+// Atualiza avatar baseado no nickname
+function updateAvatar(nickname) {
+    const avatarDisplay = document.getElementById('avatarDisplay');
+    const user = nickname.trim() || 'visualbranco';
+    avatarDisplay.src = `https://habblive.in/imager_radio.php?user=${encodeURIComponent(user)}&action=stay&size=l&head_direction=2&direction=2&gesture=sml`;
+}
+
+// Abre o modal de autenticação
+function openAuthModal() {
+    const modal = document.getElementById('authModal');
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    generateVerificationCode();
+}
+
+// Fecha o modal
+function closeAuthModal() {
+    const modal = document.getElementById('authModal');
+    modal.style.display = 'none';
+    document.body.style.overflow = 'auto';
+    
+    // Limpa os formulários
+    document.getElementById('loginForm').reset();
+    document.getElementById('registerForm').reset();
+    document.getElementById('loginError').classList.add('hidden');
+    document.getElementById('registerError').classList.add('hidden');
+    document.getElementById('registerSuccess').classList.add('hidden');
+    
+    // Reseta avatar
+    updateAvatar('');
+}
+
+// Alterna para registro
+function switchToRegister() {
+    document.getElementById('modalTitle').textContent = 'Criar conta';
+    document.getElementById('loginForm').classList.add('hidden');
+    document.getElementById('registerForm').classList.remove('hidden');
+    generateVerificationCode();
+    updateAvatar('');
+}
+
+// Alterna para login
+function switchToLogin() {
+    document.getElementById('modalTitle').textContent = 'Login';
+    document.getElementById('registerForm').classList.add('hidden');
+    document.getElementById('loginForm').classList.remove('hidden');
+    updateAvatar('');
+}
+
+// Login
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const username = document.getElementById('loginUsername').value;
+    const password = document.getElementById('loginPassword').value;
+    const errorDiv = document.getElementById('loginError');
+    
+    try {
+        const response = await fetch('/api/login.php', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({username, password})
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            // Salva dados no localStorage
+            localStorage.setItem('user', JSON.stringify(data.user));
+            
+            // Atualiza interface
+            updateUserInterface(data.user);
+            
+            // Fecha modal
+            closeAuthModal();
+            
+            // Recarrega a página para atualizar a interface
+            location.reload();
+        } else {
+            errorDiv.textContent = data.message || 'Usuário ou senha incorretos';
+            errorDiv.classList.remove('hidden');
+        }
+    } catch (error) {
+        errorDiv.textContent = 'Erro ao fazer login. Tente novamente.';
+        errorDiv.classList.remove('hidden');
+    }
+});
+
+// Registro
+document.getElementById('registerForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const username = document.getElementById('registerUsername').value;
+    const password = document.getElementById('registerPassword').value;
+    const passwordConfirm = document.getElementById('registerPasswordConfirm').value;
+    const errorDiv = document.getElementById('registerError');
+    const successDiv = document.getElementById('registerSuccess');
+    
+    // Limpa mensagens
+    errorDiv.classList.add('hidden');
+    successDiv.classList.add('hidden');
+    
+    // Validações
+    if (password !== passwordConfirm) {
+        errorDiv.textContent = 'As senhas não coincidem';
+        errorDiv.classList.remove('hidden');
+        return;
+    }
+    
+    if (password.length < 6) {
+        errorDiv.textContent = 'A senha deve ter pelo menos 6 caracteres';
+        errorDiv.classList.remove('hidden');
+        return;
+    }
+    
+    try {
+        // Verifica a missão via API do Habblive (usando proxy PHP para evitar CORS)
+        successDiv.textContent = 'Verificando missão no Habblive...';
+        successDiv.classList.remove('hidden');
+        
+        const habbliveResponse = await fetch(`/api/check-habbo.php?username=${encodeURIComponent(username)}`);
+        const habbliveData = await habbliveResponse.json();
+        
+        if (!habbliveData || !habbliveData.motto) {
+            errorDiv.textContent = 'Usuário não encontrado no Habblive';
+            errorDiv.classList.remove('hidden');
+            successDiv.classList.add('hidden');
+            return;
+        }
+        
+        if (!habbliveData.motto.includes(verificationCode)) {
+            errorDiv.textContent = `Por favor, coloque o código ${verificationCode} na sua missão no Habblive`;
+            errorDiv.classList.remove('hidden');
+            successDiv.classList.add('hidden');
+            return;
+        }
+        
+        // Registra o usuário
+        successDiv.textContent = 'Criando conta...';
+        
+        const response = await fetch('/api/register.php', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                username,
+                password,
+                habbo_name: username,
+                verification_code: verificationCode
+            })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            successDiv.textContent = 'Conta criada com sucesso! Fazendo login...';
+            successDiv.classList.remove('hidden');
+            
+            // Faz login automático
+            setTimeout(() => {
+                document.getElementById('loginUsername').value = username;
+                document.getElementById('loginPassword').value = password;
+                switchToLogin();
+                document.getElementById('loginFormElement').dispatchEvent(new Event('submit'));
+            }, 1500);
+        } else {
+            errorDiv.textContent = data.message || 'Erro ao criar conta';
+            errorDiv.classList.remove('hidden');
+            successDiv.classList.add('hidden');
+        }
+    } catch (error) {
+        console.error('Erro:', error);
+        errorDiv.textContent = 'Erro ao verificar dados. Tente novamente.';
+        errorDiv.classList.remove('hidden');
+        successDiv.classList.add('hidden');
+    }
+});
+
+// Atualiza interface do usuário após login
+function updateUserInterface(user) {
+    // Substitui o botão de login pelo nome do usuário
+    const loginButtons = document.querySelectorAll('button');
+    loginButtons.forEach(btn => {
+        if (btn.textContent.includes('Login')) {
+            btn.textContent = user.username;
+            btn.onclick = () => {
+                if (confirm('Deseja sair?')) {
+                    localStorage.removeItem('user');
+                    location.reload();
+                }
+            };
+        }
+    });
+}
+
+// Verifica se já está logado ao carregar a página
+document.addEventListener('DOMContentLoaded', function() {
+    const user = localStorage.getItem('user');
+    if (user) {
+        updateUserInterface(JSON.parse(user));
+    }
+});
+
+// Atualiza o botão de login existente para abrir o modal
+document.addEventListener('DOMContentLoaded', function() {
+    const loginButtons = document.querySelectorAll('button');
+    loginButtons.forEach(btn => {
+        if (btn.textContent.includes('Login')) {
+            btn.onclick = openAuthModal;
+        }
+    });
+});
+</script>
+    <!-- Modal de Logout -->
+    <div id="logoutModal" class="logout-modal hidden">
+      <div class="logout-content">
+        <h2>DESLOGAR?</h2>
+        <p>Você realmente deseja <b>deslogar</b>?</p>
+        <div class="logout-actions">
+          <button id="cancelLogout">Não</button>
+          <button id="confirmLogout">Sim</button>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .logout-modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+      }
+      .logout-modal.hidden { display: none; }
+      .logout-content {
+        background: #fff;
+        padding: 2rem;
+        border-radius: 16px;
+        text-align: center;
+        animation: popIn .25s ease;
+        box-shadow: 0 0 30px rgba(140, 82, 255, 0.5);
+        max-width: 320px;
+        width: 90%;
+      }
+      .logout-content h2 {
+        margin-bottom: .5rem;
+        color: #7c3aed;
+      }
+      .logout-actions {
+        margin-top: 1rem;
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+      }
+      .logout-actions button {
+        padding: .6rem 1.4rem;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: transform .2s ease;
+      }
+      .logout-actions button:hover { transform: scale(1.06); }
+      .logout-actions button:active { transform: scale(.96); }
+      #cancelLogout { background: #a855f7; color: #fff; }
+      #confirmLogout { background: #f43f5e; color: #fff; }
+      @keyframes popIn { 
+        from { transform: scale(.8); opacity: 0; } 
+        to { transform: scale(1); opacity: 1; } 
+      }
+    </style>
+  
+<!-- RH MODAL + SCRIPT -->
+<style>
+  .rhbd{position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:9999; background:rgba(14,17,23,.55); backdrop-filter:blur(2px);}
+  .rhmd{ width:min(92vw, 520px); border-radius:22px; overflow:hidden; box-shadow:0 30px 100px rgba(0,0,0,.45); transform:scale(.9); opacity:0; transition:transform .18s ease, opacity .18s ease; }
+  .rhmd.show{ transform:scale(1); opacity:1; }
+  .rhmd-head{ background:linear-gradient(90deg,#7c3aed,#a855f7); color:#fff; padding:14px 18px; font-weight:900; text-align:center; font-size:1.15rem; letter-spacing:.5px;}
+  .rhmd-body{ background:#fff; color:#0f172a; padding:22px; text-align:center; }
+  .rhmd-actions{ display:flex; gap:.8rem; justify-content:center; padding:12px 18px 22px; background:#fff; }
+  .rhbtn{ border:0; border-radius:14px; padding:.7rem 1.4rem; font-weight:900; cursor:pointer; transition:transform .12s ease, box-shadow .12s ease; }
+  .rhbtn:hover{ transform:scale(1.06); } .rhbtn:active{ transform:scale(.98); }
+  .rhbtn-no{ background:#ede9fe; color:#4c1d95; box-shadow:0 10px 26px rgba(124,58,237,.22); }
+  .rhbtn-yes{ background:#a855f7; color:#fff; box-shadow:0 14px 34px rgba(168,85,247,.35); }
+</style>
+<div id="rhLogoutBackdrop" class="rhbd" role="dialog" aria-modal="true" aria-labelledby="rhLogoutTitle">
+  <div class="rhmd" id="rhLogoutModal">
+    <div class="rhmd-head" id="rhLogoutTitle">DESLOGAR?</div>
+    <div class="rhmd-body"><p>Você realmente deseja <strong>deslogar</strong>?</p></div>
+    <div class="rhmd-actions">
+      <button type="button" id="rhCancelLogout" class="rhbtn rhbtn-no">Não</button>
+      <button type="button" id="rhConfirmLogout" class="rhbtn rhbtn-yes">Sim</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const KEY='rh_auth_user';
+  const getUser=()=>{ try{const v=localStorage.getItem(KEY); return v?JSON.parse(v):null }catch(e){ return null } };
+  const setUser=u=>localStorage.setItem(KEY, JSON.stringify(u));
+  const clearUser=()=>localStorage.removeItem(KEY);
+
+  function render(){
+    const u=getUser();
+    const wrap=document.getElementById('rhAuthWidget');
+    const nameEl=document.getElementById('rhUserName');
+    const loginBtn=document.getElementById('openLoginModalBtn');
+    if(!wrap||!nameEl) return;
+    if(u){
+      nameEl.textContent = u.username || u.name || 'Usuário';
+      wrap.style.display='flex';
+      if(loginBtn) loginBtn.style.display='none';
+    }else{
+      wrap.style.display='none';
+      if(loginBtn) loginBtn.style.display='';
+    }
+  }
+  function openModal(){ const bd=document.getElementById('rhLogoutBackdrop'); const md=document.getElementById('rhLogoutModal'); if(!bd||!md) return; bd.style.display='flex'; requestAnimationFrame(()=>md.classList.add('show')); }
+  function closeModal(){ const bd=document.getElementById('rhLogoutBackdrop'); const md=document.getElementById('rhLogoutModal'); if(!bd||!md) return; md.classList.remove('show'); setTimeout(()=>bd.style.display='none', 120); }
+  async function doLogout(){ try{ await fetch('/api/logout.php',{method:'POST', headers:{'Content-Type':'application/json'}, credentials:'include'}); }catch(e){} clearUser(); location.reload(); }
+
+  document.addEventListener('DOMContentLoaded', function(){
+    // Bind logout button to open modal
+    document.addEventListener('click', function(e){
+      const t=e.target.closest('#rhLogoutBtn');
+      if(t){ e.preventDefault(); e.stopPropagation(); openModal(); }
+    }, true);
+    // Modal actions
+    const cancel=document.getElementById('rhCancelLogout');
+    const ok=document.getElementById('rhConfirmLogout');
+    const bd=document.getElementById('rhLogoutBackdrop');
+    if(cancel) cancel.addEventListener('click', function(e){ e.preventDefault(); closeModal(); });
+    if(ok) ok.addEventListener('click', function(e){ e.preventDefault(); doLogout(); });
+    if(bd) bd.addEventListener('click', function(e){ if(e.target===bd) closeModal(); });
+
+    // Try backend if no cache
+    if(!getUser()){
+      fetch('/api/me.php', {credentials:'include'}).then(r=>r.json()).then(d=>{
+        if(d && d.logged && d.user){ setUser({id:d.user.id||null, username:d.user.username||d.user.name||'Usuário'}); }
+        render();
+      }).catch(()=>render());
+    }else{
+      render();
+    }
+  });
+
+  // Expose helper for login success to unify flows
+  window.RHAuth = window.RHAuth || {};
+  window.RHAuth.loginSuccess = function(user){
+    setUser({id:user.id||null, username:user.username||user.name||'Usuário', role_id:user.role_id||null});
+    render();
+  };
+})();
+</script>
+
+</body>
+</html>
+
+
+<!-- RH MODAL + SCRIPT -->
+<style>
+  .rhbd{position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:9999; background:rgba(14,17,23,.55); backdrop-filter:blur(2px);}
+  .rhmd{ width:min(92vw, 520px); border-radius:22px; overflow:hidden; box-shadow:0 30px 100px rgba(0,0,0,.45); transform:scale(.9); opacity:0; transition:transform .18s ease, opacity .18s ease; }
+  .rhmd.show{ transform:scale(1); opacity:1; }
+  .rhmd-head{ background:linear-gradient(90deg,#7c3aed,#a855f7); color:#fff; padding:14px 18px; font-weight:900; text-align:center; font-size:1.15rem; letter-spacing:.5px;}
+  .rhmd-body{ background:#fff; color:#0f172a; padding:22px; text-align:center; }
+  .rhmd-actions{ display:flex; gap:.8rem; justify-content:center; padding:12px 18px 22px; background:#fff; }
+  .rhbtn{ border:0; border-radius:14px; padding:.7rem 1.4rem; font-weight:900; cursor:pointer; transition:transform .12s ease, box-shadow .12s ease; }
+  .rhbtn:hover{ transform:scale(1.06); } .rhbtn:active{ transform:scale(.98); }
+  .rhbtn-no{ background:#ede9fe; color:#4c1d95; box-shadow:0 10px 26px rgba(124,58,237,.22); }
+  .rhbtn-yes{ background:#a855f7; color:#fff; box-shadow:0 14px 34px rgba(168,85,247,.35); }
+</style>
+<div id="rhLogoutBackdrop" class="rhbd" role="dialog" aria-modal="true" aria-labelledby="rhLogoutTitle">
+  <div class="rhmd" id="rhLogoutModal">
+    <div class="rhmd-head" id="rhLogoutTitle">DESLOGAR?</div>
+    <div class="rhmd-body"><p>Você realmente deseja <strong>deslogar</strong>?</p></div>
+    <div class="rhmd-actions">
+      <button type="button" id="rhCancelLogout" class="rhbtn rhbtn-no">Não</button>
+      <button type="button" id="rhConfirmLogout" class="rhbtn rhbtn-yes">Sim</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const KEY='rh_auth_user';
+  const getUser=()=>{ try{const v=localStorage.getItem(KEY); return v?JSON.parse(v):null }catch(e){ return null } };
+  const setUser=u=>localStorage.setItem(KEY, JSON.stringify(u));
+  const clearUser=()=>localStorage.removeItem(KEY);
+
+  function render(){
+    const u=getUser();
+    const wrap=document.getElementById('rhAuthWidget');
+    const nameEl=document.getElementById('rhUserName');
+    const loginBtn=document.getElementById('openLoginModalBtn');
+    if(!wrap||!nameEl) return;
+    if(u){
+      nameEl.textContent = u.username || u.name || 'Usuário';
+      wrap.style.display='flex';
+      if(loginBtn) loginBtn.style.display='none';
+    }else{
+      wrap.style.display='none';
+      if(loginBtn) loginBtn.style.display='';
+    }
+  }
+  function openModal(){ const bd=document.getElementById('rhLogoutBackdrop'); const md=document.getElementById('rhLogoutModal'); if(!bd||!md) return; bd.style.display='flex'; requestAnimationFrame(()=>md.classList.add('show')); }
+  function closeModal(){ const bd=document.getElementById('rhLogoutBackdrop'); const md=document.getElementById('rhLogoutModal'); if(!bd||!md) return; md.classList.remove('show'); setTimeout(()=>bd.style.display='none', 120); }
+  async function doLogout(){ try{ await fetch('/api/logout.php',{method:'POST', headers:{'Content-Type':'application/json'}, credentials:'include'}); }catch(e){} clearUser(); location.reload(); }
+
+  document.addEventListener('DOMContentLoaded', function(){
+    // Bind logout button to open modal
+    document.addEventListener('click', function(e){
+      const t=e.target.closest('#rhLogoutBtn');
+      if(t){ e.preventDefault(); e.stopPropagation(); openModal(); }
+    }, true);
+    // Modal actions
+    const cancel=document.getElementById('rhCancelLogout');
+    const ok=document.getElementById('rhConfirmLogout');
+    const bd=document.getElementById('rhLogoutBackdrop');
+    if(cancel) cancel.addEventListener('click', function(e){ e.preventDefault(); closeModal(); });
+    if(ok) ok.addEventListener('click', function(e){ e.preventDefault(); doLogout(); });
+    if(bd) bd.addEventListener('click', function(e){ if(e.target===bd) closeModal(); });
+
+    // Try backend if no cache
+    if(!getUser()){
+      fetch('/api/me.php', {credentials:'include'}).then(r=>r.json()).then(d=>{
+        if(d && d.logged && d.user){ setUser({id:d.user.id||null, username:d.user.username||d.user.name||'Usuário'}); }
+        render();
+      }).catch(()=>render());
+    }else{
+      render();
+    }
+  });
+
+  // Expose helper for login success to unify flows
+  window.RHAuth = window.RHAuth || {};
+  window.RHAuth.loginSuccess = function(user){
+    setUser({id:user.id||null, username:user.username||user.name||'Usuário', role_id:user.role_id||null});
+    render();
+  };
+})();
+</script>
+
+</body>
+</html>

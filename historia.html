@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rádio Habblive — Nossa História</title>
+  <link rel="icon" href="./favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --bg:#0F1F35; --primary:#7C3AED; --primary2:#A855F7; }
+    body { background: var(--bg); font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial; }
+
+    .vignette::after{ content:''; position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,.35) 100%); }
+    .float{ animation:float 4s ease-in-out infinite; }
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+
+    .nav-item{ transition:transform .18s, box-shadow .18s, background-color .18s; }
+    .nav-item:hover{ transform:translateY(-2px) scale(1.03); box-shadow:0 10px 25px rgba(0,0,0,.12); background:#fff;}
+
+    /* Dropdown persistente (hover) para 'Rádio Habblive' */
+    .nav-shell{ overflow:visible; }
+    #rh-wrapper{ position:relative; }
+    #rh-wrapper::after{ content:''; position:absolute; left:0; right:0; top:100%; height:12px; }
+    #rh-wrapper .dropdown{ position:absolute; left:50%; top:100%; transform:translate(-50%, 8px); width:260px; z-index:60;
+      background:#fff; border-radius:16px; box-shadow:0 12px 30px rgba(0,0,0,.12); border:1px solid rgba(0,0,0,.06); padding:12px;
+      pointer-events:none; opacity:0; transition:opacity .15s ease, transform .15s ease; }
+    #rh-wrapper:hover .dropdown, #rh-wrapper .dropdown:hover{ pointer-events:auto; opacity:1; transform:translate(-50%, 0); }
+    #rh-wrapper .subtab-btn{ display:inline-flex; align-items:center; justify-content:center; width:100%; padding:.6rem 1rem; border-radius:9999px;
+      border:1px solid rgba(0,0,0,.06); background:#fff; color:#111827; font-weight:600; transition: transform .15s, box-shadow .15s, background-color .15s; }
+    #rh-wrapper .subtab-btn:hover{ transform:translateY(-2px) scale(1.03); box-shadow:0 12px 28px rgba(0,0,0,.12); background:#f9fafb; }
+  </style>
+<style>html,body{background:var(--bg)!important;}</style>
+
+<style id="neutralize-page-bg">
+  main, #page, .page, .wrapper, .container, .min-h-screen, .app-shell { background: transparent !important; }
+</style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="relative w-full h-[300px] sm:h-[360px] overflow-hidden vignette">
+    <img src="./banner.png" alt="Banner Rádio Habblive" class="absolute inset-0 h-full w-full object-cover object-center">
+    <!-- Top bar -->
+    <div class="absolute top-5 left-0 right-0 z-20 px-5 sm:px-8">
+      <div class="flex items-center justify-between">
+        <!-- Ouvintes -->
+        <div class="rounded-full bg-white/10 backdrop-blur border border-white/15 text-white shadow px-3 py-2 flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
+            <path d="M12 3a9 9 0 0 0-9 9v3a3 3 0 0 0 3 3h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H5a7 7 0 0 1 14 0h-2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a3 3 0 0 0 3-3v-3a9 9 0 0 0-9-9z"/>
+          </svg>
+          <span id="listenersBadge" class="font-semibold">0</span>
+        </div>
+        <!-- Login -->
+        <div class="flex items-center gap-3">
+          <button class="rounded-full bg-white text-[#0b1630] hover:bg-white/90 font-semibold px-5 py-2 shadow-lg transition">Login</button>
+        </div>
+      </div>
+    </div>
+    <!-- Logo -->
+    <div class="relative z-10 h-full w-full flex items-center justify-center">
+      <img src="./logo.png" alt="Rádio Habblive" class="float w-[220px] sm:w-[300px] drop-shadow-[0_0_28px_rgba(255,0,255,0.6)]">
+    </div>
+  </header>
+
+  <!-- NAV -->
+  <nav class="relative z-30 -mt-8 sm:-mt-10 flex justify-center">
+    <div class="nav-shell flex rounded-2xl overflow-visible bg-white shadow-lg border border-black/5">
+      <a class="nav-item px-10 py-4 text-[17px] font-semibold text-gray-900 border-r border-gray-200" href="index.html">Início</a>
+
+      <!-- Rádio Habblive dropdown -->
+      <div id="rh-wrapper" class="border-r border-gray-200">
+        <a href="javascript:void(0)" class="nav-item px-10 py-4 block text-[17px] font-semibold text-gray-900 select-none flex items-center gap-2">
+          Rádio Habblive
+          <svg class="w-4 h-4 text-gray-500 transition" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+        </a>
+        <div class="dropdown">
+          <div class="grid gap-2">
+            <a href="historia.html" class="subtab-btn">História</a>
+            <a href="equipe.html" class="subtab-btn">Equipe</a>
+            <a href="programacoes.html" class="subtab-btn">Programações Fixas</a>
+          </div>
+        </div>
+      </div>
+
+      <a class="nav-item px-10 py-4 text-[17px] font-semibold text-gray-900 border-r border-gray-200" href="noticias.html">Notícias</a>
+      <a class="nav-item px-10 py-4 text-[17px] font-semibold text-gray-900 border-r border-gray-200" href="valoristas.html">Valoristas</a>
+      <a class="nav-item px-10 py-4 text-[17px] font-semibold text-gray-900 border-r border-gray-200" href="avatar.html">Avatar</a>
+      <a class="nav-item px-10 py-4 text-[17px] font-semibold text-gray-900" href="parceiros.html">Parceiros</a>
+    </div>
+  </nav>
+
+  <!-- CONTEÚDO -->
+  <main class="max-w-4xl mx-auto px-5 mt-10 mb-16">
+    <article class="bg-white rounded-2xl shadow-xl border border-black/5 p-6 sm:p-8 leading-relaxed">
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-4">Nossa História</h1>
+      <div class="max-w-none text-gray-800">
+        <p>A Rádio Habblive nasceu em 2015, dentro do Habblive Hotel, como uma iniciativa ousada de dar voz e vida à comunidade. Muito além de um simples player embutido em um jogo, a rádio rapidamente se transformou em um espaço de encontro, diversão e oportunidades.</p>
+        <p>Desde seus primeiros dias, a Rádio Habblive foi palco para grandes locutores, muitos deles que hoje são reconhecidos e respeitados começaram aqui, aprimorando suas habilidades de comunicação, improviso e interação com o público. Cada transmissão carregava um pouco da energia do hotel: a mistura de música, bate-papo e aquele toque de improviso que só quem viveu sabe descrever.</p>
+        <p>Com o passar dos anos, a rádio atravessou gerações inteiras. Foi referência para muitos jogadores, acompanhando épocas de ouro do Habblive, eventos marcantes e momentos inesquecíveis. O microfone da rádio sempre foi mais do que um canal de som: era o elo que conectava ouvintes e locutores, criando laços e histórias que ainda ecoam na memória da comunidade.</p>
+        <p>Entretanto, como em toda grande trajetória, a Rádio Habblive também enfrentou períodos difíceis. Passou por gestões ruins, que deixaram marcas e abalaram a confiança de parte da comunidade. Esses momentos mostraram a fragilidade do projeto, mas também a força de sua essência. Apesar das dificuldades, a paixão pelo rádio nunca morreu.</p>
+        <p>Agora, às portas de 2025, a Rádio Habblive celebra 10 anos de existência. Uma década de música, eventos, vozes marcantes e histórias compartilhadas. E o mais importante: está em plena fase de recuperação e renascimento. A nova gestão busca resgatar aquilo que sempre fez da rádio especial — a proximidade com o público, a diversidade de locutores, e a programação cheia de energia e criatividade.</p>
+        <p>Hoje, a Rádio Habblive volta com toda a força, trazendo locuções diárias, eventos interativos e uma proposta renovada para continuar sendo referência no cenário. O objetivo é honrar seu passado, aprender com os erros e construir um futuro ainda mais brilhante, sempre ao lado da comunidade que a mantém viva.</p>
+        <p>Mais do que uma rádio, a Rádio Habblive é um legado — um projeto que atravessou anos, gerações e mudanças, mas que nunca deixou de pertencer àqueles que acreditam na força da música, da comunicação e da amizade dentro do universo Habblive.</p>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    // Atualiza ouvintes (mesma API da index)
+    const API_URL = 'https://jdhfgjdth.onrender.com/';
+    const listenersEl = document.getElementById('listenersBadge');
+    async function refreshLive(){
+      try{
+        const res = await fetch(API_URL, { cache: 'no-store' });
+        const data = await res.json();
+        const listeners = Number(data.currentListeners ?? 0);
+        if(!isNaN(listeners) && listenersEl) listenersEl.textContent = String(listeners);
+      }catch(e){ console.warn('Erro ao buscar ouvintes:', e); }
+    }
+    refreshLive(); setInterval(refreshLive, 30000);
+  </script>
+</body>
+</html>
